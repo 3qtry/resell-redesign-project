@@ -7,8 +7,6 @@ import {
   Cpu,
   Grid,
   List,
-  ShieldCheck,
-  Zap,
 } from 'lucide-react';
 import { CrtMascot } from '../components/mascot/CrtMascot';
 import { InteractiveControlKeys } from '../components/ui/InteractiveControlKeys';
@@ -138,11 +136,11 @@ export const HomePage: React.FC = () => {
                 href="https://t.me/resellltdbot"
                 target="_blank"
                 rel="noreferrer"
-                className="chamfer-dark px-4 sm:px-5 py-3 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider whitespace-nowrap hover:border-[#4E95B8]"
+                className="chamfer-orange px-4 sm:px-5 py-3 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider whitespace-nowrap"
               >
-                <Bot className="h-3.5 w-3.5 text-[#38B87C] shrink-0" />
+                <Bot className="h-4 w-4 shrink-0" />
                 <span>TG App</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-gray-400" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
@@ -445,81 +443,6 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* =====================================================================
-          TELEGRAM MINI APP + NEWS LEDGER
-          ===================================================================== */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#202530]">
-        <div className="lg:col-span-6 p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-[#202530] bg-[#0B0D12] flex flex-col justify-between gap-6">
-          <div className="space-y-3">
-            <span className="font-tech-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#4E95B8] block">
-              Telegram Mini App
-            </span>
-
-            <h2 className="heading-section font-extrabold uppercase text-white">
-              Покупайте в браузере или прямо в Telegram
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-              Единый профиль без паролей, быстрый доступ к купленным ключам и уведомления о
-              пополнении дефицитных позиций Melatonin и Starline.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-tech-mono text-[11px] text-gray-300">
-              <div className="border border-[#202530] bg-[#090A0D] px-3 py-2 flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#26A669] shrink-0" />
-                <span>Единое хранилище ключей</span>
-              </div>
-              <div className="border border-[#202530] bg-[#090A0D] px-3 py-2 flex items-center gap-2">
-                <Zap className="h-4 w-4 text-[#D44B1E] shrink-0" />
-                <span>Уведомления о рестоке</span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <a
-              href="https://t.me/resellltdbot"
-              target="_blank"
-              rel="noreferrer"
-              className="chamfer-orange px-5 sm:px-6 py-3 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider"
-            >
-              <Bot className="h-4 w-4" />
-              <span>Открыть @resellltdbot ↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div className="lg:col-span-6 flex flex-col justify-between bg-[#090A0D]">
-          <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-[#202530] bg-[#0D0F14]">
-            <h2 className="heading-card font-extrabold uppercase text-white">Новости и обновления</h2>
-            <Link
-              to="/news"
-              className="font-tech-mono text-[11px] sm:text-xs uppercase text-[#D44B1E] hover:underline whitespace-nowrap"
-            >
-              Все новости ↗
-            </Link>
-          </div>
-
-          <div className="divide-y divide-[#202530] flex-1">
-            {NEWS_POSTS.map((post) => (
-              <Link
-                key={post.slug}
-                to={`/news/${post.slug}`}
-                className="group block px-4 sm:px-6 py-4 sm:py-5 hover:bg-[#121620] transition-colors"
-              >
-                <div className="flex items-center justify-between font-tech-mono text-[10px] uppercase mb-1">
-                  <span className="text-[#26A669]">{post.tag}</span>
-                  <span className="text-gray-500">{post.date}</span>
-                </div>
-                <h3 className="heading-card font-bold uppercase text-white group-hover:text-[#D44B1E] transition-colors mb-1">
-                  {post.title}
-                </h3>
-                <p className="text-xs text-gray-400 line-clamp-2">{post.excerpt}</p>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
     </div>

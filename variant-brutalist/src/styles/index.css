@@ -145,7 +145,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: news-marquee-scroll 34s linear infinite;
+  animation: news-marquee-scroll 58s linear infinite;
 }
 
 .news-marquee-track:hover {
