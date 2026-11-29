@@ -27,17 +27,19 @@ const NAV_ENTRIES: NavEntry[] = [
 ];
 
 export const BlueprintShell: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { openSearch, user, setMascotMood } = useDeck();
 
   const [scrollPct, setScrollPct] = useState<number>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
     setMascotMood('idle');
     setMobileMenuOpen(false);
-  }, [pathname, setMascotMood]);
+  }, [pathname, hash, setMascotMood]);
 
   useEffect(() => {
     const onScroll = () => {

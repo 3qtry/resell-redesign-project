@@ -132,6 +132,26 @@
   backface-visibility: hidden;
 }
 
+@keyframes news-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.news-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: news-marquee-scroll 34s linear infinite;
+}
+
+.news-marquee-track:hover {
+  animation-play-state: paused;
+}
+
 .font-tech-mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

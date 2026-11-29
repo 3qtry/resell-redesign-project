@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
   Bot,
+  ChevronDown,
+  Cpu,
   Grid,
   List,
   ShieldCheck,
@@ -21,6 +23,7 @@ export const HomePage: React.FC = () => {
 
   const [viewMode, setViewMode] = useState<'matrix' | 'index'>('matrix');
   const [hoveredControlKey, setHoveredControlKey] = useState<'ctrl' | 'cmd' | null>(null);
+  const [newsExpanded, setNewsExpanded] = useState<boolean>(false);
 
   const featuredProducts = PRODUCTS.slice(0, 6);
   const yukiConfigs = PRODUCTS.filter((p) => p.projectSlug === 'yukicfg').slice(0, 4);
@@ -121,30 +124,133 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-5 text-xs text-gray-400 space-y-1.5 border-l-2 border-[#D44B1E]/80 pl-4 leading-relaxed">
-              <div className="text-gray-200 font-medium">
-                Прямая привязка подписки по API на форумах разработчиков и автоматический Key Pool.
-              </div>
-              <div className="font-tech-mono text-[11px] text-gray-500">
-                СБП QR · Карты РФ (МИР) · USDT · 100% гарантия валидности
-              </div>
+            <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-2.5 sm:gap-3">
+              <Link
+                to="/page/faq#api-keypool"
+                className="chamfer-dark px-4 sm:px-5 py-3 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider whitespace-nowrap"
+              >
+                <Cpu className="h-3.5 w-3.5 text-[#4E95B8] shrink-0" />
+                <span>API &amp; Key Pool</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-gray-400" />
+              </Link>
+
+              <a
+                href="https://t.me/resellltdbot"
+                target="_blank"
+                rel="noreferrer"
+                className="chamfer-dark px-4 sm:px-5 py-3 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider whitespace-nowrap hover:border-[#4E95B8]"
+              >
+                <Bot className="h-3.5 w-3.5 text-[#38B87C] shrink-0" />
+                <span>TG App</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-gray-400" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SCROLLING NEWS MARQUEE + EXPANDABLE "ПОДРОБНЕЕ" DRAWER (PAINT-ISOLATED)
+          ===================================================================== */}
+      <section
+        aria-label="Лента новостей и обновлений"
+        style={{ contain: 'layout paint', isolation: 'isolate' }}
+        className="border-b border-[#202530] bg-[#0B0D12]"
+      >
+        {/* Moving News Ticker Line */}
+        <div className="flex items-stretch overflow-hidden bg-[#0C0E13]">
+          <div className="hidden sm:flex items-center gap-2 px-4 border-r border-[#202530] bg-[#090A0D] font-tech-mono text-[10px] uppercase tracking-wider text-[#38B87C] shrink-0 z-10">
+            <span className="h-1.5 w-1.5 bg-[#26A669]" />
+            <span>Обновления</span>
+          </div>
+
+          <div className="flex-1 min-w-0 overflow-hidden">
+            <div className="news-marquee-track py-2.5">
+              {[0, 1].map((pass) => (
+                <div
+                  key={pass}
+                  aria-hidden={pass === 1 ? 'true' : undefined}
+                  className="flex items-center shrink-0"
+                >
+                  {NEWS_POSTS.map((post) => (
+                    <button
+                      key={`${pass}-${post.slug}`}
+                      type="button"
+                      onClick={() => setNewsExpanded(true)}
+                      className="inline-flex items-center gap-2.5 px-5 font-tech-mono text-[11px] text-gray-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span className="text-[#D44B1E] font-bold uppercase">[{post.tag}]</span>
+                      <span className="text-gray-200 font-medium">{post.title}</span>
+                      <span className="text-gray-500">— {post.date}</span>
+                      <span className="text-gray-700 pl-3">//</span>
+                    </button>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Clean 4-Metric Summary Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-[#202530] bg-[#0C0E13] divide-y lg:divide-y-0 divide-x divide-[#202530] font-tech-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
-          {[
-            ['Товаров в базе', `${PRODUCTS.length}`],
-            ['Партнёров', '6 проектов'],
-            ['Скорость выдачи', '15–60 сек'],
-            ['Telegram-бот', '@resellltdbot'],
-          ].map(([k, v]) => (
-            <div key={k} className="px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-              <span className="text-gray-500 truncate">{k}</span>
-              <span className="text-gray-200 font-semibold shrink-0">{v}</span>
+        {/* Expandable "Что нового на сайте" Content */}
+        {newsExpanded && (
+          <div className="border-t border-[#202530] bg-[#090A0D]">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-3 border-b border-[#202530] bg-[#0D0F14]">
+              <span className="font-tech-mono text-[11px] uppercase tracking-wider text-gray-300 font-bold">
+                Что нового на сайте
+              </span>
+              <Link
+                to="/news"
+                className="font-tech-mono text-[11px] uppercase text-[#D44B1E] hover:underline"
+              >
+                Все новости ↗
+              </Link>
             </div>
-          ))}
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#202530]">
+              {NEWS_POSTS.map((post) => (
+                <div key={post.slug} className="p-4 sm:p-6 flex flex-col justify-between gap-3 bg-[#0B0D12]">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between font-tech-mono text-[10px] uppercase">
+                      <span className="text-[#38B87C]">{post.tag}</span>
+                      <span className="text-gray-500">{post.date}</span>
+                    </div>
+                    <h3 className="heading-card font-bold uppercase text-white">{post.title}</h3>
+                    <p className="text-xs text-gray-300 leading-relaxed">{post.excerpt}</p>
+                    {post.paragraphs[0] && (
+                      <p className="text-xs text-gray-400 leading-relaxed">{post.paragraphs[0]}</p>
+                    )}
+                  </div>
+
+                  <div className="pt-2 border-t border-[#1A1F2B]">
+                    <Link
+                      to={`/news/${post.slug}`}
+                      className="inline-flex items-center gap-1 font-tech-mono text-[11px] uppercase text-[#D44B1E] hover:underline"
+                    >
+                      <span>Читать полностью</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Below-Ticker Toggle Bar ("Подробнее" / "Свернуть") */}
+        <div className="border-t border-[#1C212D] bg-[#0A0C10] flex justify-center">
+          <button
+            type="button"
+            aria-expanded={newsExpanded}
+            onClick={() => setNewsExpanded((prev) => !prev)}
+            className="w-full sm:w-auto px-6 py-1.5 inline-flex items-center justify-center gap-1.5 font-tech-mono text-[11px] uppercase tracking-wider text-gray-400 hover:text-white transition-colors cursor-pointer"
+          >
+            <span>{newsExpanded ? 'Свернуть' : 'Подробнее'}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 text-[#D44B1E] transition-transform duration-200 ${
+                newsExpanded ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
         </div>
       </section>
 

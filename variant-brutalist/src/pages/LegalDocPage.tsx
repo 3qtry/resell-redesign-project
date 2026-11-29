@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link, NavLink, useParams } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, NavLink, useLocation, useParams } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { LEGAL_PAGES } from '../data/storeData';
 import type { LegalPageData } from '../types/catalog';
@@ -14,9 +14,21 @@ const DOC_TABS: Array<{ index: string; slug: LegalPageData['slug']; label: strin
 
 export const LegalDocPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { hash } = useLocation();
 
   const pageKey = (slug && slug in LEGAL_PAGES ? slug : 'faq') as LegalPageData['slug'];
   const doc = LEGAL_PAGES[pageKey];
+
+  useEffect(() => {
+    if (!hash) return;
+    const targetId = hash.replace('#', '');
+    const el = document.getElementById(targetId);
+    if (el) {
+      window.requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }, [pageKey, hash]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#222733] min-h-[75vh]">
@@ -79,16 +91,28 @@ export const LegalDocPage: React.FC = () => {
         </header>
 
         <div className="divide-y divide-[#202530]">
-          {doc.sections.map((sec) => (
-            <section key={sec.heading} className="p-4 sm:p-8 lg:px-10 space-y-2">
-              <h2 className="heading-card font-bold uppercase text-white">{sec.heading}</h2>
-              {sec.paragraphs.map((p) => (
-                <p key={p} className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  {p}
-                </p>
-              ))}
-            </section>
-          ))}
+          {doc.sections.map((sec, idx) => {
+            const sectionId =
+              pageKey === 'faq' && idx === 0 ? 'api-keypool' : `section-${idx + 1}`;
+            const isHighlighted = hash === `#${sectionId}`;
+
+            return (
+              <section
+                key={sec.heading}
+                id={sectionId}
+                className={`scroll-mt-20 p-4 sm:p-8 lg:px-10 space-y-2 transition-colors ${
+                  isHighlighted ? 'border-l-2 border-l-[#D44B1E] bg-[#121620]/70' : ''
+                }`}
+              >
+                <h2 className="heading-card font-bold uppercase text-white">{sec.heading}</h2>
+                {sec.paragraphs.map((p) => (
+                  <p key={p} className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    {p}
+                  </p>
+                ))}
+              </section>
+            );
+          })}
         </div>
       </article>
     </div>
