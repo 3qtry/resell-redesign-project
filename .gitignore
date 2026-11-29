@@ -1,0 +1,14 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+**/*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/variant-a/
+/Redesign Plan 2.md
+/package.json
+/.gh-pages-tmp/

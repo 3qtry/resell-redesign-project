@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   FAYZER RESELL — 1.3 CYBER-BRUTALIST SPINE ARCHITECTURE
+   Toned-down Deep Industrial Palette (Anodized Terracotta, Sage Emerald, Rust)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg-void: #090a0d;
+  --bg-cell: #0d0f14;
+  --bg-cell-hover: #13161e;
+  --bg-panel: #11141b;
+
+  --line-grid: #202530;
+  --line-strong: #2f3747;
+
+  /* Subdued Deep Hardware Accents */
+  --accent-orange: #d44b1e;
+  --accent-orange-hover: #e05a2d;
+  --accent-phosphor: #26a669;
+  --accent-cyan: #4a8db0;
+  --accent-amber: #c9942e;
+  --accent-red: #c44555;
+
+  --font-brutal: 'Tektur', 'Handjet', sans-serif;
+  --font-poster: 'Handjet', sans-serif;
+  --font-ui: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-ui);
+    background-color: var(--bg-void);
+    color: #e5e7eb;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #d44b1e #090a0d;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-void);
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090a0d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #282f3d;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d44b1e;
+  }
+}
+
+.font-brutal {
+  font-family: var(--font-brutal);
+  letter-spacing: -0.01em;
+}
+
+/* Proportional Fluid Typography (scales smoothly from 320px mobile to 1440px+ desktop) */
+.heading-page {
+  font-family: var(--font-brutal);
+  font-size: clamp(1.25rem, 4.5vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.heading-hero {
+  font-family: var(--font-brutal);
+  font-size: clamp(1.18rem, 4.2vw, 1.85rem);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+}
+
+.heading-section {
+  font-family: var(--font-brutal);
+  font-size: clamp(1.08rem, 3.6vw, 1.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.heading-card {
+  font-family: var(--font-brutal);
+  font-size: clamp(0.95rem, 3.2vw, 1.2rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+.font-poster-pixel {
+  font-family: var(--font-poster);
+  letter-spacing: 0.02em;
+  font-synthesis: none;
+  font-variation-settings: 'wght' 900, 'ELGR' 1, 'ELSH' 2;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+/* Lockup-invariant container-query scaling + dedicated static GPU layers so
+   overlapping animations never trigger Chromium subpixel/layer-squashing pulses */
+.poster-stage-cqw {
+  container-type: inline-size;
+  aspect-ratio: 1120 / 338;
+  isolation: isolate;
+  contain: layout style;
+}
+
+.poster-word-fayzer {
+  font-size: 15.6cqw;
+  right: calc(50% + 12.3cqw);
+  top: 2.5%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.poster-word-resell {
+  font-size: 15.6cqw;
+  left: calc(50% + 10cqw);
+  bottom: 2.5%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.poster-mascot-slot {
+  width: 37.5cqw;
+  isolation: isolate;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.font-tech-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-hairline {
+  border-color: var(--line-grid);
+}
+
+.brutal-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.055) 0px,
+    rgba(255, 255, 255, 0.055) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+.brutal-hatch-orange {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(212, 75, 30, 0.2) 0px,
+    rgba(212, 75, 30, 0.2) 2px,
+    transparent 2px,
+    transparent 9px
+  );
+}
+
+/* 45-degree Chamfered Industrial Buttons */
+.chamfer-orange {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent-orange);
+  color: #090a0d;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  clip-path: polygon(
+    10px 0%,
+    100% 0%,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0% 100%,
+    0% 10px
+  );
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    transform 90ms ease;
+}
+
+.chamfer-orange:hover {
+  background-color: var(--accent-orange-hover);
+  color: #ffffff;
+}
+
+.chamfer-orange:active {
+  transform: translateY(2px);
+}
+
+.chamfer-dark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #141720;
+  color: #d1d5db;
+  border: 1px solid #282f3e;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.chamfer-dark:hover {
+  background-color: #1c212e;
+  border-color: #d44b1e;
+  color: #ffffff;
+}
+
+.spine-shaft-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(13, 15, 20, 0.95) 0%,
+    rgba(28, 33, 44, 0.45) 22%,
+    rgba(9, 11, 15, 0.92) 50%,
+    rgba(28, 33, 44, 0.45) 78%,
+    rgba(13, 15, 20, 0.95) 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset -1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.38) 3px,
+    rgba(0, 0, 0, 0.38) 4px
+  );
+}
+
+.phosphor-glow {
+  filter: drop-shadow(0 0 5px rgba(38, 166, 105, 0.55))
+    drop-shadow(0 0 12px rgba(38, 166, 105, 0.28));
+}
+
+.vertical-writing {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
