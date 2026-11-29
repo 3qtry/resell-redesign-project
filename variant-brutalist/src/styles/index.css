@@ -3,24 +3,37 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   FAYZER RESELL — 1.3 CYBER-BRUTALIST SPINE ARCHITECTURE
-   Toned-down Deep Industrial Palette (Anodized Terracotta, Sage Emerald, Rust)
+   FAYZER RESELL — CYBER-BRUTALIST SPINE ARCHITECTURE
+   Accent: Nordic Steel Blue (#5689A8)
+   Background: Deep Slate + Multi-Zone Soft Radial Gradients
+   Dividers: Cool Steel-Gray (rgba(163, 184, 204, 0.18))
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  --bg-void: #090a0d;
-  --bg-cell: #0d0f14;
-  --bg-cell-hover: #13161e;
-  --bg-panel: #11141b;
+  --bg-void: #101318;
+  --surface-inset-rgb: 13 16 20;
+  --surface-void-rgb: 16 19 24;
+  --surface-base-rgb: 18 22 28;
+  --surface-subtle-rgb: 20 25 32;
+  --surface-cell-rgb: 22 27 35;
+  --surface-hover-rgb: 31 38 48;
+  --surface-solid-rgb: 20 24 31;
 
-  --line-grid: #202530;
-  --line-strong: #2f3747;
+  /* Cool Steel-Gray Dividers */
+  --line-color: rgba(163, 184, 204, 0.18);
+  --line-strong-color: rgba(163, 184, 204, 0.28);
 
-  /* Subdued Deep Hardware Accents */
-  --accent-orange: #d44b1e;
-  --accent-orange-hover: #e05a2d;
+  /* Accent: Nordic Steel Blue (#5689A8) */
+  --accent-hex: #5689a8;
+  --accent-rgb: 86 137 168;
+  --accent-hover-rgb: 103 154 185;
+  --accent-text-rgb: 114 166 198;
+  --accent-row-rgb: 38 69 89;
+  --accent-glow: rgba(86, 137, 168, 0.18);
+  --accent-keycap-filter: hue-rotate(184deg) saturate(0.52) brightness(1.02);
+
   --accent-phosphor: #26a669;
   --accent-cyan: #4a8db0;
   --accent-amber: #c9942e;
@@ -39,7 +52,7 @@
     color: #e5e7eb;
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: #d44b1e #090a0d;
+    scrollbar-color: var(--accent-hex) var(--bg-void);
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
@@ -69,16 +82,44 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #090a0d;
+    background: var(--bg-void);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #282f3d;
+    background: #2c3340;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #d44b1e;
+    background: var(--accent-hex);
   }
+}
+
+/* Locked Multi-Zone Soft Radial Ambient Light Pools across the page canvas */
+.app-canvas-bg {
+  background-color: #101318;
+  background-image:
+    radial-gradient(680px circle at 15% 8%, rgba(86, 137, 168, 0.16), transparent 68%),
+    radial-gradient(620px circle at 86% 22%, rgba(72, 112, 152, 0.14), transparent 68%),
+    radial-gradient(760px circle at 50% 48%, rgba(86, 137, 168, 0.12), transparent 72%),
+    radial-gradient(640px circle at 16% 76%, rgba(61, 136, 114, 0.1), transparent 70%),
+    radial-gradient(660px circle at 85% 90%, rgba(86, 137, 168, 0.14), transparent 70%);
+}
+
+main .bg-surface-void {
+  background-color: rgba(16, 19, 24, 0.38);
+}
+
+main .bg-surface-subtle {
+  background-color: rgba(20, 25, 32, 0.62);
+}
+
+main .bg-surface-cell {
+  background-color: rgba(22, 27, 35, 0.72);
+}
+
+main .bg-surface-cell:hover,
+main .hover\:bg-surface-hover:hover {
+  background-color: rgba(31, 38, 48, 0.88);
 }
 
 .font-brutal {
@@ -86,7 +127,6 @@
   letter-spacing: -0.01em;
 }
 
-/* Proportional Fluid Typography (scales smoothly from 320px mobile to 1440px+ desktop) */
 .heading-page {
   font-family: var(--font-brutal);
   font-size: clamp(1.25rem, 4.5vw, 2.35rem);
@@ -125,7 +165,6 @@
   text-rendering: geometricPrecision;
 }
 
-/* Dedicated static GPU layer utility to prevent compositor squashing pulses */
 .gpu-layer-locked {
   transform: translate3d(0, 0, 0);
   will-change: transform;
@@ -158,37 +197,26 @@
 }
 
 .grid-hairline {
-  border-color: var(--line-grid);
+  border-color: var(--line-color);
 }
 
 .brutal-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(255, 255, 255, 0.055) 0px,
-    rgba(255, 255, 255, 0.055) 1px,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 1px,
     transparent 1px,
     transparent 8px
   );
 }
 
-.brutal-hatch-orange {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(212, 75, 30, 0.2) 0px,
-    rgba(212, 75, 30, 0.2) 2px,
-    transparent 2px,
-    transparent 9px
-  );
-}
-
-/* 45-degree Chamfered Industrial Buttons */
 .chamfer-orange {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--accent-orange);
+  background-color: rgb(var(--accent-rgb));
   color: #090a0d;
   font-weight: 700;
   cursor: pointer;
@@ -208,8 +236,8 @@
 }
 
 .chamfer-orange:hover {
-  background-color: var(--accent-orange-hover);
-  color: #ffffff;
+  background-color: rgb(var(--accent-hover-rgb));
+  color: #090a0d;
 }
 
 .chamfer-orange:active {
@@ -222,9 +250,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #141720;
-  color: #d1d5db;
-  border: 1px solid #282f3e;
+  background-color: rgb(var(--surface-hover-rgb));
+  color: #e5e7eb;
+  border: 1px solid var(--line-strong-color);
   cursor: pointer;
   user-select: none;
   transition:
@@ -234,23 +262,9 @@
 }
 
 .chamfer-dark:hover {
-  background-color: #1c212e;
-  border-color: #d44b1e;
+  background-color: #28303d;
+  border-color: var(--accent-hex);
   color: #ffffff;
-}
-
-.spine-shaft-bg {
-  background: linear-gradient(
-    90deg,
-    rgba(13, 15, 20, 0.95) 0%,
-    rgba(28, 33, 44, 0.45) 22%,
-    rgba(9, 11, 15, 0.92) 50%,
-    rgba(28, 33, 44, 0.45) 78%,
-    rgba(13, 15, 20, 0.95) 100%
-  );
-  box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.08),
-    inset -1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 .crt-scanlines {

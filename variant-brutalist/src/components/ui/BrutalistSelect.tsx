@@ -95,13 +95,13 @@ export function BrutalistSelect<T extends string = string>({
         onClick={toggleOpen}
         className={`w-full h-full min-h-[46px] px-3.5 py-2.5 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
           isOpen
-            ? 'bg-[#161A24] text-white ring-1 ring-inset ring-[#D44B1E]'
-            : 'bg-[#0C0E13] text-gray-200 hover:bg-[#131720]'
+            ? 'bg-surface-hover text-white ring-1 ring-inset ring-accent'
+            : 'bg-surface-subtle text-gray-200 hover:bg-surface-hover'
         }`}
       >
         <span className="flex items-center gap-2 min-w-0 truncate">
           {prefixTag && (
-            <span className="font-tech-mono text-[10px] uppercase tracking-widest text-[#D44B1E] shrink-0">
+            <span className="font-tech-mono text-[10px] uppercase tracking-widest text-accent-text shrink-0">
               {prefixTag}
             </span>
           )}
@@ -112,13 +112,13 @@ export function BrutalistSelect<T extends string = string>({
 
         <span className="flex items-center gap-2 shrink-0">
           {selectedOption?.meta && (
-            <span className="border border-[#2B3242] bg-[#090A0D] px-1.5 py-0.5 font-tech-mono text-[10px] text-[#26A669]">
+            <span className="border border-line-strong bg-surface-base px-1.5 py-0.5 font-tech-mono text-[10px] text-[#26A669]">
               {selectedOption.meta}
             </span>
           )}
           <ChevronDown
             className={`h-4 w-4 transition-transform duration-150 ${
-              isOpen ? 'rotate-180 text-[#D44B1E]' : 'text-gray-500'
+              isOpen ? 'rotate-180 text-accent-text' : 'text-gray-500'
             }`}
           />
         </span>
@@ -129,14 +129,14 @@ export function BrutalistSelect<T extends string = string>({
           id={listboxId}
           role="listbox"
           aria-label={ariaLabel}
-          className="absolute left-0 right-0 top-full z-50 border border-[#D44B1E] bg-[#0C0E13] shadow-[0_24px_48px_rgba(0,0,0,0.95)]"
+          className="absolute left-0 right-0 top-full z-50 border border-accent bg-surface-subtle shadow-[0_24px_48px_rgba(0,0,0,0.95)]"
         >
-          <div className="px-3 py-1.5 border-b border-[#222733] bg-[#090A0D] flex items-center justify-between font-tech-mono text-[10px] uppercase tracking-widest text-gray-500">
+          <div className="px-3 py-1.5 border-b border-line bg-surface-base flex items-center justify-between font-tech-mono text-[10px] uppercase tracking-widest text-gray-500">
             <span>// {ariaLabel}</span>
             <span className="text-[#26A669]">[SELECT]</span>
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-[#1A1E28]">
+          <div className="max-h-80 overflow-y-auto divide-y divide-line">
             {options.map((opt, idx) => {
               const selected = opt.value === value;
               const focused = idx === focusedIndex;
@@ -151,10 +151,10 @@ export function BrutalistSelect<T extends string = string>({
                   onClick={() => selectOption(opt.value)}
                   className={`w-full px-3.5 py-2.5 text-left font-tech-mono text-xs uppercase tracking-wider flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-[#D44B1E] text-black font-bold'
+                      ? 'bg-accent text-black font-bold'
                       : focused
-                        ? 'bg-[#1A1F2C] text-white'
-                        : 'text-gray-300 hover:bg-[#161A24]'
+                        ? 'bg-surface-hover text-white'
+                        : 'text-gray-300 hover:bg-surface-hover'
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
@@ -164,7 +164,7 @@ export function BrutalistSelect<T extends string = string>({
                         className={`px-1.5 py-0.5 text-[10px] ${
                           selected
                             ? 'bg-black/20 text-black font-bold'
-                            : 'bg-[#090A0D] text-gray-400 border border-[#222733]'
+                            : 'bg-surface-base text-gray-400 border border-line'
                         }`}
                       >
                         {opt.meta}

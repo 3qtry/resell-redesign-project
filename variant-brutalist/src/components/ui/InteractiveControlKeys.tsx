@@ -75,6 +75,7 @@ export const InteractiveControlKeys: React.FC<InteractiveControlKeysProps> = ({
           className="pointer-events-none absolute inset-0 z-20 h-full w-full object-contain transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] drop-shadow-[0_24px_32px_rgba(0,0,0,0.92)]"
           style={{
             willChange: 'transform',
+            filter: 'var(--accent-keycap-filter, none)',
             transform: isCtrlDown ? 'translate3d(2px, 10px, 0)' : 'translate3d(0, 0, 0)',
           }}
         />
@@ -100,9 +101,9 @@ export const InteractiveControlKeys: React.FC<InteractiveControlKeysProps> = ({
         />
       </div>
 
-      <div className="mt-1 flex items-center justify-between border border-[#222733] bg-[#090A0D] px-3 py-1 font-tech-mono text-[10px] text-gray-400">
+      <div className="mt-1 flex items-center justify-between border border-line bg-surface-void px-3 py-1 font-tech-mono text-[10px] text-gray-400">
         <span>ACTUATOR :: {activeKey ? activeKey.toUpperCase() : 'READY'}</span>
-        <span className="text-[#D44B1E]">[CLICK / CTRL]</span>
+        <span className="text-accent-text">[CLICK / CTRL]</span>
       </div>
     </div>
   );

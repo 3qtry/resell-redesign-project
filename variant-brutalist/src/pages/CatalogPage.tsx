@@ -94,9 +94,9 @@ export const CatalogPage: React.FC = () => {
       {/* =====================================================================
           CLEAN FULL-BLEED FILTER HEADER
           ===================================================================== */}
-      <section className="relative z-30 border-b border-[#202530] bg-[#090A0D]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#202530]">
-          <div className="lg:col-span-8 p-4 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#202530] space-y-1.5">
+      <section className="relative z-30 border-b border-line bg-surface-void">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-line">
+          <div className="lg:col-span-8 p-4 sm:p-8 border-b lg:border-b-0 lg:border-r border-line space-y-1.5">
             <span className="font-tech-mono text-[11px] uppercase text-[#38B87C] block">
               Найдено товаров: {filteredProducts.length} из {PRODUCTS.length}
             </span>
@@ -109,17 +109,17 @@ export const CatalogPage: React.FC = () => {
           </div>
 
           {/* Right Mode & Delivery Type Controls */}
-          <div className="lg:col-span-4 p-4 sm:p-6 bg-[#0C0E13] flex flex-col justify-between gap-3">
+          <div className="lg:col-span-4 p-4 sm:p-6 bg-surface-subtle flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between gap-2">
               <span className="font-tech-mono text-[10px] uppercase tracking-wider text-gray-500">
                 Вид:
               </span>
-              <div className="inline-flex border border-[#282F3E] bg-[#090A0D]">
+              <div className="inline-flex border border-line-strong bg-surface-void">
                 <button
                   type="button"
                   onClick={() => setViewMode('matrix')}
                   className={`px-2.5 sm:px-3 py-1.5 font-tech-mono text-[10px] sm:text-[11px] uppercase flex items-center gap-1.5 cursor-pointer ${
-                    viewMode === 'matrix' ? 'bg-[#D44B1E] text-black font-bold' : 'text-gray-400'
+                    viewMode === 'matrix' ? 'bg-accent text-black font-bold' : 'text-gray-400'
                   }`}
                 >
                   <Grid className="h-3.5 w-3.5" />
@@ -128,8 +128,8 @@ export const CatalogPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setViewMode('index')}
-                  className={`px-2.5 sm:px-3 py-1.5 font-tech-mono text-[10px] sm:text-[11px] uppercase flex items-center gap-1.5 border-l border-[#282F3E] cursor-pointer ${
-                    viewMode === 'index' ? 'bg-[#D44B1E] text-black font-bold' : 'text-gray-400'
+                  className={`px-2.5 sm:px-3 py-1.5 font-tech-mono text-[10px] sm:text-[11px] uppercase flex items-center gap-1.5 border-l border-line-strong cursor-pointer ${
+                    viewMode === 'index' ? 'bg-accent text-black font-bold' : 'text-gray-400'
                   }`}
                 >
                   <List className="h-3.5 w-3.5" />
@@ -138,7 +138,7 @@ export const CatalogPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-4 border border-[#202530] divide-x divide-[#202530]">
+            <div className="grid grid-cols-4 border border-line divide-x divide-line">
               {(
                 [
                   { id: 'all', label: 'Все' },
@@ -154,7 +154,7 @@ export const CatalogPage: React.FC = () => {
                   className={`py-2 font-tech-mono text-[10px] sm:text-[11px] uppercase transition-colors cursor-pointer ${
                     activeDelivery === d.id
                       ? 'bg-[#0B1711] text-[#38B87C] font-bold'
-                      : 'bg-[#090A0D] text-gray-400 hover:text-white'
+                      : 'bg-surface-void text-gray-400 hover:text-white'
                   }`}
                 >
                   {d.label}
@@ -165,8 +165,8 @@ export const CatalogPage: React.FC = () => {
         </div>
 
         {/* Flush Filter Bar: Search Input + Custom Dark Selects */}
-        <div className="relative z-40 grid grid-cols-1 md:grid-cols-12 border-b border-[#202530] divide-y md:divide-y-0 md:divide-x divide-[#202530]">
-          <div className="md:col-span-5 flex items-center px-3.5 sm:px-4 bg-[#0C0E13] min-h-[46px]">
+        <div className="relative z-40 grid grid-cols-1 md:grid-cols-12 border-b border-line divide-y md:divide-y-0 md:divide-x divide-line">
+          <div className="md:col-span-5 flex items-center px-3.5 sm:px-4 bg-surface-subtle min-h-[46px]">
             <Search className="h-4 w-4 text-gray-400 mr-2.5 shrink-0" />
             <input
               type="search"
@@ -197,7 +197,7 @@ export const CatalogPage: React.FC = () => {
         </div>
 
         {/* Category Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-x divide-y lg:divide-y-0 divide-[#202530] bg-[#090A0D]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-x divide-y lg:divide-y-0 divide-line bg-surface-void">
           {CATEGORIES.map((cat) => {
             const selected = activeCategory === cat.slug;
             return (
@@ -207,8 +207,8 @@ export const CatalogPage: React.FC = () => {
                 onClick={() => updateParam('category', cat.slug)}
                 className={`px-3 py-2.5 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider flex items-center justify-between gap-1 transition-colors cursor-pointer ${
                   selected
-                    ? 'bg-[#D44B1E] text-black font-bold'
-                    : 'text-gray-400 hover:bg-[#141822] hover:text-white'
+                    ? 'bg-accent text-black font-bold'
+                    : 'text-gray-400 hover:bg-surface-hover hover:text-white'
                 }`}
               >
                 <span className="truncate">{cat.label}</span>
@@ -225,7 +225,7 @@ export const CatalogPage: React.FC = () => {
           ZERO-GAP PRODUCT MATRIX OR INDEX TABLE
           ===================================================================== */}
       {filteredProducts.length === 0 ? (
-        <section className="py-16 px-6 text-center border-b border-[#222733] space-y-4">
+        <section className="py-16 px-6 text-center border-b border-line space-y-4">
           <CrtMascot size="compact" moodOverride="sleep" statusLine="EMPTY_QUERY_RESULT" />
           <h2 className="font-brutal text-2xl font-extrabold uppercase text-white">
             В ВЫБРАННОМ СЕКТОРЕ СЛОТОВ НЕТ [X_X]

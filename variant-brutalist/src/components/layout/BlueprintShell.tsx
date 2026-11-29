@@ -56,13 +56,13 @@ export const BlueprintShell: React.FC = () => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#090A0D] text-[#E5E7EB] lg:pl-12">
+    <div className="app-canvas-bg min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-surface-void text-[#E5E7EB] lg:pl-12">
       {/* =====================================================================
           LEFT FIXED 48PX VERTICAL RAIL (QUIET ARCHITECTURAL FRAME)
           ===================================================================== */}
       <aside
         aria-label="Навигационная шкала"
-        className="hidden lg:flex fixed left-0 top-0 bottom-0 z-40 w-12 flex-col items-center justify-between border-r border-[#1C202A] bg-[#090A0D] py-4 select-none"
+        className="hidden lg:flex fixed left-0 top-0 bottom-0 z-40 w-12 flex-col items-center justify-between border-r border-line bg-surface-solid py-4 select-none"
       >
         <span className="font-tech-mono text-[10px] text-gray-600">v3</span>
 
@@ -84,17 +84,17 @@ export const BlueprintShell: React.FC = () => {
       {/* =====================================================================
           TOP EDGE-TO-EDGE CONSOLE (ICON-ONLY SEARCH ON MOBILE, CLEAN TABS)
           ===================================================================== */}
-      <header className="sticky top-0 z-40 w-full max-w-full border-b border-[#202530] bg-[#090A0D]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full max-w-full border-b border-line bg-surface-solid/95 backdrop-blur-md">
         <div className="flex w-full max-w-full items-stretch justify-between min-h-[54px] sm:min-h-[58px] min-w-0 overflow-hidden">
           <Link
             to="/"
-            className="group flex items-center gap-2 sm:gap-3 px-3 sm:px-4 xl:px-5 border-r border-[#202530] hover:bg-[#12151E] transition-colors shrink-0"
+            className="group flex items-center gap-2 sm:gap-3 px-3 sm:px-4 xl:px-5 border-r border-line hover:bg-surface-hover transition-colors shrink-0"
           >
-            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center bg-[#D44B1E] font-brutal text-sm sm:text-base font-black text-black">
+            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center bg-accent font-brutal text-sm sm:text-base font-black text-black">
               FZ
             </div>
             <div className="leading-none">
-              <div className="font-brutal text-sm sm:text-base font-extrabold tracking-wider text-white group-hover:text-[#E05A2D] transition-colors">
+              <div className="font-brutal text-sm sm:text-base font-extrabold tracking-wider text-white group-hover:text-accent-hover transition-colors">
                 FAYZER
               </div>
               <span className="font-tech-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-gray-500 block mt-0.5">
@@ -115,10 +115,10 @@ export const BlueprintShell: React.FC = () => {
                   to={entry.to}
                   className={({ isActive }) => {
                     const active = isActive || isPrefixActive;
-                    return `relative flex items-center px-3 xl:px-4 border-r border-[#202530] font-tech-mono text-[11px] xl:text-xs uppercase tracking-wider whitespace-nowrap transition-colors ${
+                    return `relative flex items-center px-3 xl:px-4 border-r border-line font-tech-mono text-[11px] xl:text-xs uppercase tracking-wider whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#D44B1E] text-black font-bold'
-                        : 'text-gray-300 hover:bg-[#141822] hover:text-white'
+                        ? 'bg-accent text-black font-bold'
+                        : 'text-gray-300 hover:bg-surface-hover hover:text-white'
                     }`;
                   }}
                 >
@@ -129,12 +129,12 @@ export const BlueprintShell: React.FC = () => {
           </nav>
 
           {/* Desktop/Tablet Search Pill (`hidden sm:flex`) */}
-          <div className="hidden sm:flex flex-1 min-w-0 items-center justify-end xl:justify-center px-3 border-r border-[#202530]">
+          <div className="hidden sm:flex flex-1 min-w-0 items-center justify-end xl:justify-center px-3 border-r border-line">
             <button
               type="button"
               onClick={openSearch}
               aria-label="Открыть поиск (клавиша /)"
-              className="w-full max-w-[230px] lg:max-w-[195px] xl:max-w-[290px] min-w-0 border border-[#282F3E] hover:border-[#D44B1E] bg-[#0D0F14] px-3 py-1.5 flex items-center justify-between gap-2 font-tech-mono text-[11px] uppercase tracking-wider text-gray-400 hover:text-white transition-colors cursor-pointer"
+              className="w-full max-w-[230px] lg:max-w-[195px] xl:max-w-[290px] min-w-0 border border-line-strong hover:border-accent bg-surface-cell px-3 py-1.5 flex items-center justify-between gap-2 font-tech-mono text-[11px] uppercase tracking-wider text-gray-400 hover:text-white transition-colors cursor-pointer"
             >
               <span className="flex items-center gap-2 min-w-0 truncate">
                 <Search className="h-3.5 w-3.5 text-gray-400 shrink-0" />
@@ -153,7 +153,7 @@ export const BlueprintShell: React.FC = () => {
               type="button"
               onClick={openSearch}
               aria-label="Поиск"
-              className="sm:hidden flex h-8 w-8 items-center justify-center border border-[#282F3E] bg-[#12151E] text-gray-300 hover:border-[#D44B1E] hover:text-white transition-colors shrink-0 cursor-pointer"
+              className="sm:hidden flex h-8 w-8 items-center justify-center border border-line-strong bg-surface-hover text-gray-300 hover:border-accent hover:text-white transition-colors shrink-0 cursor-pointer"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -183,7 +183,7 @@ export const BlueprintShell: React.FC = () => {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Меню"
-              className="lg:hidden flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#282F3E] bg-[#12151E] text-white shrink-0 cursor-pointer"
+              className="lg:hidden flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-line-strong bg-surface-hover text-white shrink-0 cursor-pointer"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -191,12 +191,12 @@ export const BlueprintShell: React.FC = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#202530] bg-[#0B0D12] divide-y divide-[#1C202B]">
+          <div className="lg:hidden border-t border-line bg-surface-solid divide-y divide-line">
             {NAV_ENTRIES.map((entry) => (
               <NavLink
                 key={entry.to}
                 to={entry.to}
-                className="flex items-center justify-between px-4 py-3 font-tech-mono text-xs uppercase tracking-wider text-gray-200 hover:bg-[#151924]"
+                className="flex items-center justify-between px-4 py-3 font-tech-mono text-xs uppercase tracking-wider text-gray-200 hover:bg-surface-hover"
               >
                 <span>{entry.label}</span>
                 <span className="text-gray-500">↗</span>
@@ -216,7 +216,7 @@ export const BlueprintShell: React.FC = () => {
       {/* =====================================================================
           CLEAN ARCHITECTURAL FOOTER (REMOVED FLASHY ACCESS BANNER & STICKY BAR)
           ===================================================================== */}
-      <footer className="border-t border-[#202530] bg-[#090A0D] font-tech-mono text-[11px] uppercase tracking-wider text-gray-400">
+      <footer className="border-t border-line bg-surface-solid font-tech-mono text-[11px] uppercase tracking-wider text-gray-400">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 px-5 sm:px-8 py-5">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 text-gray-300 font-semibold">

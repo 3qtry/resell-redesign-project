@@ -22,17 +22,17 @@ export const BrutalistProductCell: React.FC<BrutalistProductCellProps> = ({
     <article
       onMouseEnter={() => setMascotMood(isAvailable ? 'money' : 'sleep')}
       onMouseLeave={() => setMascotMood('idle')}
-      className={`group relative flex flex-col justify-between border-b border-r border-[#202530] bg-[#0D0F14] hover:bg-[#121620] transition-colors ${
+      className={`group relative flex flex-col justify-between border-b border-r border-line bg-surface-cell hover:bg-surface-hover transition-colors ${
         featuredWide ? 'md:col-span-2 md:flex-row' : ''
       }`}
     >
       {/* 16:9 Partner Cover Slot */}
       <Link
         to={`/product/${product.slug}`}
-        className={`relative block overflow-hidden bg-[#08090C] shrink-0 ${
+        className={`relative block overflow-hidden bg-surface-inset shrink-0 ${
           featuredWide
-            ? 'aspect-[16/9] md:aspect-auto md:w-[46%] md:min-h-[240px] border-b md:border-b-0 md:border-r border-[#202530]'
-            : 'aspect-[16/9] w-full border-b border-[#202530]'
+            ? 'aspect-[16/9] md:aspect-auto md:w-[46%] md:min-h-[240px] border-b md:border-b-0 md:border-r border-line'
+            : 'aspect-[16/9] w-full border-b border-line'
         }`}
       >
         {product.coverImage ? (
@@ -44,7 +44,7 @@ export const BrutalistProductCell: React.FC<BrutalistProductCellProps> = ({
           />
         ) : (
           <div className="h-full w-full brutal-hatch flex flex-col items-center justify-center gap-1.5 select-none">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center border border-[#242B38] bg-[#0D0F14] text-gray-600 group-hover:border-[#D44B1E]/60 group-hover:text-gray-400 transition-colors">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center border border-line-strong bg-surface-cell text-gray-600 group-hover:border-accent/60 group-hover:text-gray-400 transition-colors">
               <ImageIcon className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <span className="font-tech-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-600">
@@ -60,12 +60,12 @@ export const BrutalistProductCell: React.FC<BrutalistProductCellProps> = ({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0D0F14] via-[#0D0F14]/50 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface-cell via-surface-cell/50 to-transparent"
         />
       </Link>
 
       {/* Focused Product Information & Price Panel */}
-      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 bg-[#0D0F14] group-hover:bg-[#121620] transition-colors">
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 bg-surface-cell group-hover:bg-surface-hover transition-colors">
         <div>
           <div className="mb-1 font-tech-mono text-[10px] uppercase tracking-wider text-gray-400">
             {product.projectName}
@@ -75,7 +75,7 @@ export const BrutalistProductCell: React.FC<BrutalistProductCellProps> = ({
             to={`/product/${product.slug}`}
             className="block group/title mb-1.5"
           >
-            <h3 className="heading-card font-extrabold uppercase text-white group-hover/title:text-[#E05A2D] transition-colors line-clamp-2">
+            <h3 className="heading-card font-extrabold uppercase text-white group-hover/title:text-accent-hover transition-colors line-clamp-2">
               {product.title}
             </h3>
           </Link>
@@ -85,7 +85,7 @@ export const BrutalistProductCell: React.FC<BrutalistProductCellProps> = ({
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#1C212D] flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
           <div className="font-tech-mono min-w-0">
             <span className="text-[9px] uppercase tracking-wider text-gray-500 block">от</span>
             <span className="text-base sm:text-xl font-bold text-white whitespace-nowrap">
@@ -101,7 +101,7 @@ export const BrutalistProductCell: React.FC<BrutalistProductCellProps> = ({
               title="Быстрый заказ"
               className="chamfer-dark px-2 sm:px-2.5 py-2 font-tech-mono text-[11px] uppercase"
             >
-              <Zap className="h-3.5 w-3.5 text-[#D44B1E]" />
+              <Zap className="h-3.5 w-3.5 text-accent-text" />
             </button>
 
             <Link
@@ -131,7 +131,7 @@ export const BrutalistProductRow: React.FC<{ product: Product; slotIndex: number
   const code = String(slotIndex + 1).padStart(2, '0');
 
   return (
-    <div className="group flex flex-col sm:grid sm:grid-cols-12 sm:items-center border-b border-[#202530] bg-[#0D0F14] hover:bg-[#B84118] hover:text-white transition-colors px-4 py-3.5 gap-2.5 sm:gap-3">
+    <div className="group flex flex-col sm:grid sm:grid-cols-12 sm:items-center border-b border-line bg-surface-cell hover:bg-accent-row hover:text-white transition-colors px-4 py-3.5 gap-2.5 sm:gap-3">
       <div className="hidden sm:block sm:col-span-1 font-tech-mono text-xs text-gray-500 group-hover:text-white/90">
         {code}
       </div>
@@ -165,7 +165,7 @@ export const BrutalistProductRow: React.FC<{ product: Product; slotIndex: number
           <button
             type="button"
             onClick={() => openQuickBuy(product)}
-            className="border border-[#2E3646] bg-[#090A0D] text-gray-200 group-hover:border-black group-hover:bg-[#090A0D] group-hover:text-white hover:!bg-white hover:!text-black px-2.5 py-1 text-[11px] font-bold uppercase whitespace-nowrap transition-colors cursor-pointer"
+            className="border border-line-strong bg-surface-solid text-gray-200 group-hover:border-black group-hover:bg-surface-solid group-hover:text-white hover:!bg-white hover:!text-black px-2.5 py-1 text-[11px] font-bold uppercase whitespace-nowrap transition-colors cursor-pointer"
           >
             Купить ↗
           </button>

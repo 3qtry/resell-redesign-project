@@ -28,7 +28,7 @@ export const PARTNER_PROJECTS: PartnerProject[] = [
     description:
       'Закрытая линейка внешнего ПО для соревновательных шутеров (CS2, OverWatch 2, Wardogs). Продукты работают без инъекции в память игры, поддерживают Stream-Proof и выдаются через защищённый Key Pool.',
     features: ['External-архитектура', 'Встроенный HWID Spoofer', 'Stream-Proof (OBS / Discord)'],
-    accentHex: '#D44B1E',
+    accentHex: '#8B7FD6',
     deliverySummary: 'Key Pool · Моментально < 60 сек',
   },
   {

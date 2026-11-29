@@ -127,8 +127,8 @@ export const BrutalistPartnerWeb: React.FC<{ mode?: 'home' | 'page' }> = ({ mode
         to={`/project/${slug}`}
         onMouseEnter={() => setHoveredSlug(slug)}
         onMouseLeave={() => setHoveredSlug(null)}
-        className={`group relative block border bg-[#0D0F14] p-4 transition-all ${shiftClass} ${
-          active ? 'border-[#D44B1E] bg-[#141822]' : 'border-[#222733] hover:border-gray-500'
+        className={`group relative block border bg-surface-cell p-4 transition-all ${shiftClass} ${
+          active ? 'border-accent bg-surface-hover' : 'border-line hover:border-gray-500'
         }`}
       >
         {/* Side Connector Pin */}
@@ -137,10 +137,10 @@ export const BrutalistPartnerWeb: React.FC<{ mode?: 'home' | 'page' }> = ({ mode
           className={`hidden lg:block absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 border border-[#090A0D] ${
             side === 'left' ? '-right-1.5' : '-left-1.5'
           }`}
-          style={{ backgroundColor: active ? project.accentHex : '#D44B1E' }}
+          style={{ backgroundColor: active ? project.accentHex : 'var(--accent-hex)' }}
         />
 
-        <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#1A1F2B]">
+        <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-line">
           <div className="flex items-center gap-2.5 min-w-0">
             <span
               className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center font-brutal text-xs sm:text-sm font-black text-black"
@@ -168,7 +168,7 @@ export const BrutalistPartnerWeb: React.FC<{ mode?: 'home' | 'page' }> = ({ mode
         </p>
 
         <div className="flex items-center justify-end font-tech-mono text-[10px] uppercase">
-          <span className="text-[#D44B1E] font-bold inline-flex items-center gap-1">
+          <span className="text-accent-text font-bold inline-flex items-center gap-1">
             Открыть <ArrowUpRight className="h-3 w-3" />
           </span>
         </div>
@@ -177,12 +177,12 @@ export const BrutalistPartnerWeb: React.FC<{ mode?: 'home' | 'page' }> = ({ mode
   };
 
   return (
-    <section className="relative border-b border-[#202530] bg-[#090A0D]">
+    <section className="relative border-b border-line bg-surface-void">
       {/* Section Header Strip */}
       <div
         className={`flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-4 ${
           mode === 'page' ? 'lg:border-b' : 'border-b'
-        } border-[#202530] bg-[#0D0F14]`}
+        } border-line bg-surface-cell`}
       >
         <div>
           {mode === 'page' ? (
@@ -217,12 +217,6 @@ export const BrutalistPartnerWeb: React.FC<{ mode?: 'home' | 'page' }> = ({ mode
           mode === 'page' ? 'hidden lg:block' : 'block'
         } relative w-full max-w-full px-5 sm:px-8 lg:px-12 py-6 lg:py-10 overflow-hidden`}
       >
-        {/* Continuous Central Spine Shaft Background (`ChainGPT Labs` continuity!) */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-16 spine-shaft-bg z-0"
-        />
-
         {web && (
           <svg
             viewBox={`0 0 ${web.width} ${web.height}`}
@@ -300,24 +294,23 @@ export const BrutalistPartnerWeb: React.FC<{ mode?: 'home' | 'page' }> = ({ mode
           <div className="hidden lg:flex lg:col-span-4 items-center justify-center py-14">
             <div
               ref={coreRef}
-              className="w-full max-w-[230px] border-2 bg-[#090A0D] p-5 text-center space-y-3 shadow-[0_0_60px_rgba(0,0,0,0.95)]"
+              className="relative z-30 w-full max-w-[230px] border-2 bg-surface-solid p-5 text-center space-y-3 shadow-[0_18px_48px_rgba(0,0,0,0.75)]"
               style={{
-                borderColor: hoveredProject ? hoveredProject.accentHex : '#D44B1E',
+                backgroundColor: 'rgb(var(--surface-solid-rgb))',
+                borderColor: hoveredProject ? hoveredProject.accentHex : 'var(--accent-hex)',
               }}
             >
-              <div className="mx-auto flex h-11 w-11 items-center justify-center bg-[#D44B1E] font-brutal text-xl font-black text-black">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center bg-accent font-brutal text-xl font-black text-black">
                 FZ
               </div>
-              <div>
-                <span className="font-tech-mono text-[10px] uppercase tracking-widest text-[#26A669] block">
-                  ● SPINE_ROUTER
-                </span>
-                <div className="font-brutal text-lg font-extrabold uppercase text-white">
-                  FAYZER CORE
-                </div>
+              <div className="font-brutal text-lg font-extrabold uppercase text-white">
+                FAYZER CORE
               </div>
 
-              <div className="border border-[#222733] bg-[#0D0F14] px-2.5 py-2 font-tech-mono text-[10px]">
+              <div
+                className="border border-line px-2.5 py-2 font-tech-mono text-[10px]"
+                style={{ backgroundColor: 'rgb(var(--surface-cell-rgb))' }}
+              >
                 {hoveredProject ? (
                   <>
                     <span

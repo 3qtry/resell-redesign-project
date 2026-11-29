@@ -33,20 +33,20 @@ export const HomePage: React.FC = () => {
           ===================================================================== */}
       <section
         style={{ contain: 'layout paint', isolation: 'isolate' }}
-        className="relative overflow-hidden border-b border-[#202530] bg-[#090A0D]"
+        className="relative overflow-hidden border-b border-line bg-surface-void"
       >
-        {/* Subtle Warm Industrial Ambient Glow */}
+        {/* Subtle Ambient Glow Matching Active Accent */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-75"
+          className="pointer-events-none absolute inset-0 opacity-80"
           style={{
             background:
-              'radial-gradient(circle at 50% 42%, rgba(212, 75, 30, 0.14) 0%, rgba(9, 10, 13, 0) 62%)',
+              'radial-gradient(circle at 50% 42%, var(--accent-glow) 0%, rgba(9, 10, 13, 0) 62%)',
           }}
         />
 
         {/* Quiet Top Status Bar */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-2.5 border-b border-[#202530] bg-[#0B0D12]/80 font-tech-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400">
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-2.5 border-b border-line bg-surface-subtle font-tech-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400">
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 bg-[#26A669] shrink-0" />
             <span className="text-gray-300">Официальный реселлер</span>
@@ -78,14 +78,14 @@ export const HomePage: React.FC = () => {
 
             <div
               aria-hidden="true"
-              className="gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:bottom-2 xl:bottom-2.5 lg:left-[calc(50%+102px)] xl:left-[calc(50%+112px)] z-10 self-end pr-1 lg:pr-0 whitespace-nowrap text-right font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-[#D44B1E] text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]"
+              className="gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:bottom-2 xl:bottom-2.5 lg:left-[calc(50%+102px)] xl:left-[calc(50%+112px)] z-10 self-end pr-1 lg:pr-0 whitespace-nowrap text-right font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-accent text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]"
             >
               RESELL
             </div>
           </div>
 
           {/* Primary Value Proposition & Clean CTAs */}
-          <div className="relative z-20 w-full mt-4 lg:mt-5 pt-5 border-t border-[#202530]/80 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
+          <div className="relative z-20 w-full mt-4 lg:mt-5 pt-5 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
             <div className="lg:col-span-7 space-y-3.5">
               <h1 className="heading-hero font-extrabold uppercase text-white max-w-2xl">
                 Лицензионные подписки и ключи с моментальной выдачей
@@ -114,7 +114,7 @@ export const HomePage: React.FC = () => {
                     key={cat.slug}
                     type="button"
                     onClick={() => navigate(`/catalog?category=${cat.slug}`)}
-                    className="border border-[#242A38] bg-[#0D0F14] hover:border-[#D44B1E] hover:text-white px-2.5 py-1 font-tech-mono text-[10px] sm:text-[11px] uppercase text-gray-400 transition-colors cursor-pointer"
+                    className="border border-line-strong bg-surface-cell hover:border-accent hover:text-white px-2.5 py-1 font-tech-mono text-[10px] sm:text-[11px] uppercase text-gray-400 transition-colors cursor-pointer"
                   >
                     {cat.label}
                   </button>
@@ -153,11 +153,11 @@ export const HomePage: React.FC = () => {
       <section
         aria-label="Лента новостей и обновлений"
         style={{ contain: 'layout paint', isolation: 'isolate' }}
-        className="border-b border-[#202530] bg-[#0B0D12]"
+        className="border-b border-line bg-surface-subtle"
       >
         {/* Moving News Ticker Line */}
-        <div className="flex items-stretch overflow-hidden bg-[#0C0E13]">
-          <div className="hidden sm:flex items-center gap-2 px-4 border-r border-[#202530] bg-[#090A0D] font-tech-mono text-[10px] uppercase tracking-wider text-[#38B87C] shrink-0 z-10">
+        <div className="flex items-stretch overflow-hidden bg-surface-subtle">
+          <div className="hidden sm:flex items-center gap-2 px-4 border-r border-line bg-surface-void font-tech-mono text-[10px] uppercase tracking-wider text-[#38B87C] shrink-0 z-10">
             <span className="h-1.5 w-1.5 bg-[#26A669]" />
             <span>Обновления</span>
           </div>
@@ -177,7 +177,7 @@ export const HomePage: React.FC = () => {
                       onClick={() => setNewsExpanded(true)}
                       className="inline-flex items-center gap-2.5 px-5 font-tech-mono text-[11px] text-gray-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <span className="text-[#D44B1E] font-bold uppercase">[{post.tag}]</span>
+                      <span className="text-accent-text font-bold uppercase">[{post.tag}]</span>
                       <span className="text-gray-200 font-medium">{post.title}</span>
                       <span className="text-gray-500">— {post.date}</span>
                       <span className="text-gray-700 pl-3">//</span>
@@ -191,22 +191,22 @@ export const HomePage: React.FC = () => {
 
         {/* Expandable "Что нового на сайте" Content */}
         {newsExpanded && (
-          <div className="border-t border-[#202530] bg-[#090A0D]">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-3 border-b border-[#202530] bg-[#0D0F14]">
+          <div className="border-t border-line bg-surface-void">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-3 border-b border-line bg-surface-cell">
               <span className="font-tech-mono text-[11px] uppercase tracking-wider text-gray-300 font-bold">
                 Что нового на сайте
               </span>
               <Link
                 to="/news"
-                className="font-tech-mono text-[11px] uppercase text-[#D44B1E] hover:underline"
+                className="font-tech-mono text-[11px] uppercase text-accent-text hover:underline"
               >
                 Все новости ↗
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#202530]">
+            <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-line">
               {NEWS_POSTS.map((post) => (
-                <div key={post.slug} className="p-4 sm:p-6 flex flex-col justify-between gap-3 bg-[#0B0D12]">
+                <div key={post.slug} className="p-4 sm:p-6 flex flex-col justify-between gap-3 bg-surface-subtle">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between font-tech-mono text-[10px] uppercase">
                       <span className="text-[#38B87C]">{post.tag}</span>
@@ -219,10 +219,10 @@ export const HomePage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-[#1A1F2B]">
+                  <div className="pt-2 border-t border-line">
                     <Link
                       to={`/news/${post.slug}`}
-                      className="inline-flex items-center gap-1 font-tech-mono text-[11px] uppercase text-[#D44B1E] hover:underline"
+                      className="inline-flex items-center gap-1 font-tech-mono text-[11px] uppercase text-accent-text hover:underline"
                     >
                       <span>Читать полностью</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -235,7 +235,7 @@ export const HomePage: React.FC = () => {
         )}
 
         {/* Below-Ticker Toggle Bar ("Подробнее" / "Свернуть") */}
-        <div className="border-t border-[#1C212D] bg-[#0A0C10] flex justify-center">
+        <div className="border-t border-line bg-surface-subtle flex justify-center">
           <button
             type="button"
             aria-expanded={newsExpanded}
@@ -244,7 +244,7 @@ export const HomePage: React.FC = () => {
           >
             <span>{newsExpanded ? 'Свернуть' : 'Подробнее'}</span>
             <ChevronDown
-              className={`h-3.5 w-3.5 text-[#D44B1E] transition-transform duration-200 ${
+              className={`h-3.5 w-3.5 text-accent-text transition-transform duration-200 ${
                 newsExpanded ? 'rotate-180' : ''
               }`}
             />
@@ -255,8 +255,8 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           POPULAR PRODUCTS: CLEAN 3-COLUMN GRID FOCUSED ON ITEMS & PRICES
           ===================================================================== */}
-      <section className="relative border-b border-[#202530]">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-4 border-b border-[#202530] bg-[#0D0F14]">
+      <section className="relative border-b border-line">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-4 border-b border-line bg-surface-cell">
           <div>
             <h2 className="heading-section font-extrabold uppercase text-white">
               Популярные товары
@@ -267,12 +267,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex border border-[#282F3E] bg-[#090A0D]">
+            <div className="inline-flex border border-line-strong bg-surface-void">
               <button
                 type="button"
                 onClick={() => setViewMode('matrix')}
                 className={`px-2.5 sm:px-3 py-1.5 font-tech-mono text-[10px] sm:text-[11px] uppercase flex items-center gap-1.5 cursor-pointer ${
-                  viewMode === 'matrix' ? 'bg-[#D44B1E] text-black font-bold' : 'text-gray-400'
+                  viewMode === 'matrix' ? 'bg-accent text-black font-bold' : 'text-gray-400'
                 }`}
               >
                 <Grid className="h-3.5 w-3.5" />
@@ -281,8 +281,8 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setViewMode('index')}
-                className={`px-2.5 sm:px-3 py-1.5 font-tech-mono text-[10px] sm:text-[11px] uppercase flex items-center gap-1.5 border-l border-[#282F3E] cursor-pointer ${
-                  viewMode === 'index' ? 'bg-[#D44B1E] text-black font-bold' : 'text-gray-400'
+                className={`px-2.5 sm:px-3 py-1.5 font-tech-mono text-[10px] sm:text-[11px] uppercase flex items-center gap-1.5 border-l border-line-strong cursor-pointer ${
+                  viewMode === 'index' ? 'bg-accent text-black font-bold' : 'text-gray-400'
                 }`}
               >
                 <List className="h-3.5 w-3.5" />
@@ -315,8 +315,8 @@ export const HomePage: React.FC = () => {
         )}
 
         {/* Compact YukiCFG Strip */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-t border-[#202530] bg-[#0B0D12]">
-          <div className="lg:col-span-4 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#202530] flex items-center justify-between gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-t border-line bg-surface-subtle">
+          <div className="lg:col-span-4 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-line flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <img
                 src={`${import.meta.env.BASE_URL}assets/3d/badge-manual.png`}
@@ -341,11 +341,11 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#202530]">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line">
             {yukiConfigs.map((cfg) => (
               <div
                 key={cfg.id}
-                className="p-4 flex flex-col justify-between gap-2.5 hover:bg-[#121620] transition-colors"
+                className="p-4 flex flex-col justify-between gap-2.5 hover:bg-surface-hover transition-colors"
               >
                 <div>
                   <span className="font-tech-mono text-[10px] text-gray-500 block mb-1">
@@ -353,18 +353,18 @@ export const HomePage: React.FC = () => {
                   </span>
                   <Link
                     to={`/product/${cfg.slug}`}
-                    className="font-brutal text-xs sm:text-sm font-bold uppercase text-white hover:text-[#D44B1E] line-clamp-2"
+                    className="font-brutal text-xs sm:text-sm font-bold uppercase text-white hover:text-accent-hover line-clamp-2"
                   >
                     {cfg.title}
                   </Link>
                 </div>
 
-                <div className="flex items-center justify-between font-tech-mono pt-2 border-t border-[#1A1F2B]">
+                <div className="flex items-center justify-between font-tech-mono pt-2 border-t border-line">
                   <span className="text-sm font-bold text-white">{cfg.startingPriceRub} ₽</span>
                   <button
                     type="button"
                     onClick={() => openQuickBuy(cfg)}
-                    className="text-[11px] text-[#D44B1E] hover:underline uppercase font-bold cursor-pointer"
+                    className="text-[11px] text-accent-text hover:underline uppercase font-bold cursor-pointer"
                   >
                     Купить ⚡
                   </button>
@@ -383,8 +383,8 @@ export const HomePage: React.FC = () => {
       {/* =====================================================================
           CONTROL & AUTOMATION SECTION (CLEAN 2-COLUMN SPLIT, ZERO TECH CLUTTER)
           ===================================================================== */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#202530] bg-[#090A0D]">
-        <div className="lg:col-span-5 p-5 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#202530] flex flex-col justify-between">
+      <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-line bg-surface-void">
+        <div className="lg:col-span-5 p-5 sm:p-8 border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-between">
           <div className="space-y-2 mb-4">
             <span className="font-tech-mono text-[10px] sm:text-xs uppercase tracking-wider text-gray-500 block">
               Как работает выдача
@@ -401,7 +401,7 @@ export const HomePage: React.FC = () => {
           <InteractiveControlKeys externalPressedKey={hoveredControlKey} />
         </div>
 
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#202533]">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2">
           {[
             {
               num: '01',
@@ -432,11 +432,11 @@ export const HomePage: React.FC = () => {
               key={row.num}
               onMouseEnter={() => setHoveredControlKey(row.keyTarget)}
               onMouseLeave={() => setHoveredControlKey(null)}
-              className={`p-5 sm:p-7 bg-[#0D0F14] hover:bg-[#121620] transition-colors flex flex-col justify-between gap-3 ${
-                idx >= 2 ? 'sm:border-t sm:border-[#202530]' : ''
-              }`}
+              className={`p-5 sm:p-7 bg-surface-cell hover:bg-surface-hover transition-colors flex flex-col justify-between gap-3 border-line ${
+                idx < 3 ? 'border-b' : ''
+              } ${idx >= 2 ? 'sm:border-b-0' : ''} ${idx % 2 === 0 ? 'sm:border-r' : ''}`}
             >
-              <span className="font-tech-mono text-xs text-[#D44B1E] font-bold">{row.num}</span>
+              <span className="font-tech-mono text-xs text-accent-text font-bold">{row.num}</span>
               <div className="space-y-1.5">
                 <h3 className="heading-card font-extrabold uppercase text-white">{row.title}</h3>
                 <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">{row.desc}</p>

@@ -13,7 +13,7 @@ import { LoginPage, ProfilePage, TicketsPage } from './pages/UserAreaPages';
 import { CrtMascot } from './components/mascot/CrtMascot';
 
 const NotFoundPage: React.FC = () => (
-  <div className="py-20 px-6 text-center space-y-4 border-b border-[#222733]">
+  <div className="py-20 px-6 text-center space-y-4 border-b border-line">
     <CrtMascot size="compact" moodOverride="sleep" statusLine="HTTP_404 :: VOID_ROUTE" />
     <h1 className="font-brutal text-4xl font-extrabold uppercase text-white">
       404 // МАРШРУТ НЕ СУЩЕСТВУЕТ

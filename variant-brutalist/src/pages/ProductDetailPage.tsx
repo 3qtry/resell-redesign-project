@@ -41,7 +41,7 @@ export const ProductDetailPage: React.FC = () => {
 
   if (!product) {
     return (
-      <div className="py-20 px-6 text-center space-y-4 border-b border-[#222733]">
+      <div className="py-20 px-6 text-center space-y-4 border-b border-line">
         <CrtMascot size="compact" moodOverride="sleep" statusLine="ERR_404 :: MODULE_MISSING" />
         <h1 className="font-brutal text-3xl font-extrabold uppercase text-white">
           МОДУЛЬ НЕ НАЙДЕН
@@ -118,7 +118,7 @@ export const ProductDetailPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Top Breadcrumb Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-2.5 border-b border-[#202530] bg-[#0C0E13] font-tech-mono text-[11px] uppercase">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-2.5 border-b border-line bg-surface-subtle font-tech-mono text-[11px] uppercase">
         <div className="flex items-center gap-1.5 sm:gap-2 text-gray-400 min-w-0">
           <Link to="/catalog" className="hover:text-white shrink-0">
             Каталог
@@ -126,7 +126,7 @@ export const ProductDetailPage: React.FC = () => {
           <span className="shrink-0">/</span>
           <Link
             to={`/project/${product.projectSlug}`}
-            className="text-[#D44B1E] hover:underline shrink-0"
+            className="text-accent-text hover:underline shrink-0"
           >
             {product.projectName}
           </Link>
@@ -150,16 +150,16 @@ export const ProductDetailPage: React.FC = () => {
       </div>
 
       {/* Full-Bleed 12-Column Split Dossier */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#202530]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-line">
         {/* LEFT 7 COLUMNS: PARTNER COVER BANNER + SPECS + TABS */}
-        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#202530] min-w-0">
+        <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-line min-w-0">
           {/* Dedicated Partner Cover Slot */}
-          <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden border-b border-[#202530] bg-[#08090C]">
+          <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden border-b border-line bg-surface-inset">
             {product.coverImage ? (
               <img src={product.coverImage} alt={product.title} className="h-full w-full object-cover" />
             ) : (
               <div className="h-full w-full brutal-hatch flex flex-col items-center justify-center gap-2 select-none">
-                <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center border border-[#262D3C] bg-[#0D0F14] text-gray-500">
+                <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center border border-line-strong bg-surface-cell text-gray-500">
                   <ImageIcon className="h-5 w-5" />
                 </div>
                 <span className="font-tech-mono text-[10px] uppercase tracking-widest text-gray-600">
@@ -175,12 +175,12 @@ export const ProductDetailPage: React.FC = () => {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0D0F14] via-[#0D0F14]/60 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface-cell via-surface-cell/60 to-transparent"
             />
           </div>
 
           {/* Solid Dark Title Block */}
-          <div className="p-4 sm:p-8 border-b border-[#202530] bg-[#0D0F14] space-y-2">
+          <div className="p-4 sm:p-8 border-b border-line bg-surface-cell space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 font-tech-mono text-[11px] uppercase">
               <span className="text-gray-400">{product.projectName}</span>
               <span className="text-[#C9942E]">
@@ -194,7 +194,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* 4 Flush Technical Spec Cells */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-[#202530] border-b border-[#202530] bg-[#090A0D] font-tech-mono">
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-line border-b border-line bg-surface-void font-tech-mono">
             {[
               ['Система', product.specs.os],
               ['Процессор', product.specs.cpu],
@@ -211,7 +211,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* 4 Clean Content Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-[#202530] border-b border-[#202530] bg-[#0C0E13]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-line border-b border-line bg-surface-subtle">
             {(
               [
                 { id: 'overview', label: 'Описание' },
@@ -226,8 +226,8 @@ export const ProductDetailPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3 py-2.5 sm:px-4 sm:py-3 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider transition-colors cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-[#D44B1E] text-black font-bold'
-                    : 'text-gray-400 hover:bg-[#151924] hover:text-white'
+                    ? 'bg-accent text-black font-bold'
+                    : 'text-gray-400 hover:bg-surface-hover hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -236,7 +236,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Active Tab Content Cell */}
-          <div className="p-4 sm:p-8 space-y-5 bg-[#090A0D]">
+          <div className="p-4 sm:p-8 space-y-5 bg-surface-void">
             {activeTab === 'overview' && (
               <>
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
@@ -246,15 +246,15 @@ export const ProductDetailPage: React.FC = () => {
                   {product.highlights.map((h) => (
                     <span
                       key={h}
-                      className="border border-[#262D3C] bg-[#0D0F14] px-2.5 py-1 font-tech-mono text-[11px] text-gray-200"
+                      className="border border-line-strong bg-surface-cell px-2.5 py-1 font-tech-mono text-[11px] text-gray-200"
                     >
                       {h}
                     </span>
                   ))}
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#202530] divide-y sm:divide-y-0 sm:divide-x divide-[#202530]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 border border-line divide-y sm:divide-y-0 sm:divide-x divide-line">
                   {product.features.map((f) => (
-                    <div key={f.title} className="p-4 sm:p-5 bg-[#0D0F14] space-y-1.5">
+                    <div key={f.title} className="p-4 sm:p-5 bg-surface-cell space-y-1.5">
                       <h3 className="heading-card font-bold uppercase text-white">{f.title}</h3>
                       <p className="text-xs text-gray-400 leading-relaxed">{f.description}</p>
                     </div>
@@ -265,17 +265,17 @@ export const ProductDetailPage: React.FC = () => {
 
             {activeTab === 'guide' && (
               <div className="space-y-4">
-                <div className="divide-y divide-[#202530] border border-[#202530]">
+                <div className="divide-y divide-line border border-line">
                   {product.activationSteps.map((step, i) => (
-                    <div key={step} className="p-3.5 sm:p-4 bg-[#0D0F14] flex items-start gap-3">
-                      <span className="bg-[#D44B1E] px-2 py-0.5 font-tech-mono text-[11px] font-bold text-black shrink-0">
+                    <div key={step} className="p-3.5 sm:p-4 bg-surface-cell flex items-start gap-3">
+                      <span className="bg-accent px-2 py-0.5 font-tech-mono text-[11px] font-bold text-black shrink-0">
                         0{i + 1}
                       </span>
                       <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">{step}</p>
                     </div>
                   ))}
                 </div>
-                <div className="border-l-2 border-[#4E95B8] bg-[#0D0F14] p-4 text-xs text-gray-300 leading-relaxed">
+                <div className="border-l-2 border-[#4E95B8] bg-surface-cell p-4 text-xs text-gray-300 leading-relaxed">
                   <strong className="font-tech-mono text-[#6CB2D4] block mb-1 uppercase">
                     Примечание:
                   </strong>
@@ -285,7 +285,7 @@ export const ProductDetailPage: React.FC = () => {
             )}
 
             {activeTab === 'reviews' && (
-              <div className="border border-[#202530] bg-[#0D0F14] p-4 sm:p-5 space-y-2">
+              <div className="border border-line bg-surface-cell p-4 sm:p-5 space-y-2">
                 <div className="flex items-center justify-between font-tech-mono text-xs">
                   <span className="text-white font-bold">Подтверждённый заказ</span>
                   <span className="text-[#C9942E]">★★★★★ 5.0</span>
@@ -298,13 +298,13 @@ export const ProductDetailPage: React.FC = () => {
             )}
 
             {activeTab === 'warranty' && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#202530] divide-y sm:divide-y-0 sm:divide-x divide-[#202530]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 border border-line divide-y sm:divide-y-0 sm:divide-x divide-line">
                 {[
                   ['100% валидность', 'Автоматическая замена или полный возврат при нерабочем ключе.'],
                   ['Заморозка времени', 'Компенсация времени подписки при техработах проекта.'],
                   ['Поддержка 24/7', 'Сброс HWID и помощь с запуском в тикетах и @resethwid.'],
                 ].map(([t, d]) => (
-                  <div key={t} className="p-4 bg-[#0D0F14] space-y-1">
+                  <div key={t} className="p-4 bg-surface-cell space-y-1">
                     <h4 className="font-brutal text-xs sm:text-sm font-bold uppercase text-[#38B87C]">
                       {t}
                     </h4>
@@ -317,8 +317,8 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* RIGHT 5 COLUMNS: FOCUSED CHECKOUT PANEL (ZERO OVERLAPPING BADGES) */}
-        <aside className="lg:col-span-5 bg-[#0B0D12] p-4 sm:p-8 space-y-5 min-w-0">
-          <div className="pb-3.5 border-b border-[#202530]">
+        <aside className="lg:col-span-5 bg-surface-subtle p-4 sm:p-8 space-y-5 min-w-0">
+          <div className="pb-3.5 border-b border-line">
             <h2 className="heading-section font-extrabold uppercase text-white">
               Оформление заказа
             </h2>
@@ -332,7 +332,7 @@ export const ProductDetailPage: React.FC = () => {
             <span className="font-tech-mono text-[11px] uppercase text-gray-400 block">
               Тариф:
             </span>
-            <div className="border border-[#202530] divide-y divide-[#202530]">
+            <div className="border border-line divide-y divide-line">
               {product.tariffs.map((tariff) => {
                 const selected = tariff.id === selectedTariff.id;
                 return (
@@ -346,8 +346,8 @@ export const ProductDetailPage: React.FC = () => {
                     }}
                     className={`w-full px-3.5 sm:px-4 py-3 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[#B84118] text-white font-bold'
-                        : 'bg-[#0D0F14] text-gray-200 hover:bg-[#151923]'
+                        ? 'bg-accent-row text-white font-bold'
+                        : 'bg-surface-cell text-gray-200 hover:bg-surface-hover'
                     }`}
                   >
                     <div className="min-w-0">
@@ -398,7 +398,7 @@ export const ProductDetailPage: React.FC = () => {
                       setFormError('');
                     }}
                     placeholder="Введите точный никнейм..."
-                    className="w-full border border-[#4E95B8]/50 bg-[#090A0D] px-3.5 py-2.5 font-tech-mono text-xs sm:text-sm text-white focus:outline-none focus:border-[#4E95B8]"
+                    className="w-full border border-[#4E95B8]/50 bg-surface-void px-3.5 py-2.5 font-tech-mono text-xs sm:text-sm text-white focus:outline-none focus:border-[#4E95B8]"
                   />
                 </div>
               )}
@@ -412,7 +412,7 @@ export const ProductDetailPage: React.FC = () => {
                       setPromoInput('FAYZER10');
                       setMascotMood('love');
                     }}
-                    className="text-[#D44B1E] hover:underline cursor-pointer"
+                    className="text-accent-text hover:underline cursor-pointer"
                   >
                     FAYZER10 (-10%)
                   </button>
@@ -422,7 +422,7 @@ export const ProductDetailPage: React.FC = () => {
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
                   placeholder="Введите промокод..."
-                  className="w-full border border-[#202530] bg-[#090A0D] px-3.5 py-2.5 font-tech-mono text-xs sm:text-sm text-white focus:outline-none focus:border-[#D44B1E]"
+                  className="w-full border border-line bg-surface-void px-3.5 py-2.5 font-tech-mono text-xs sm:text-sm text-white focus:outline-none focus:border-accent"
                 />
                 {matchedPromo && (
                   <p className="font-tech-mono text-[11px] text-[#38B87C] flex items-center gap-1.5">
@@ -445,7 +445,7 @@ export const ProductDetailPage: React.FC = () => {
                       className={`px-2.5 sm:px-3 py-2 border font-tech-mono text-[11px] uppercase flex items-center justify-between gap-1 cursor-pointer ${
                         paymentMethod === gw
                           ? 'border-[#26A669] bg-[#0B1711] text-[#38B87C]'
-                          : 'border-[#202530] bg-[#090A0D] text-gray-400'
+                          : 'border-line bg-surface-void text-gray-400'
                       }`}
                     >
                       <span className="truncate">{gw}</span>
@@ -455,7 +455,7 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="border border-[#202530] bg-[#090A0D] p-3.5 sm:p-4 space-y-2 font-tech-mono text-xs">
+              <div className="border border-line bg-surface-void p-3.5 sm:p-4 space-y-2 font-tech-mono text-xs">
                 <div className="flex justify-between text-gray-400">
                   <span>Комиссия сервиса:</span>
                   <span className="text-[#38B87C]">0 ₽</span>
@@ -466,7 +466,7 @@ export const ProductDetailPage: React.FC = () => {
                     <span>-{discountAmount} ₽</span>
                   </div>
                 )}
-                <div className="pt-2 border-t border-[#202530] flex items-baseline justify-between gap-2">
+                <div className="pt-2 border-t border-line flex items-baseline justify-between gap-2">
                   <span className="text-gray-300 font-bold uppercase">К оплате:</span>
                   <span className="text-xl sm:text-2xl font-bold text-white whitespace-nowrap">
                     {finalPriceRub} ₽
@@ -486,11 +486,11 @@ export const ProductDetailPage: React.FC = () => {
                   type="checkbox"
                   checked={tosAccepted}
                   onChange={(e) => setTosAccepted(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#D44B1E]"
+                  className="mt-0.5 h-4 w-4 accent-[var(--accent-hex)]"
                 />
                 <span>
                   Согласен с{' '}
-                  <Link to="/page/tos" className="text-white underline hover:text-[#D44B1E]">
+                  <Link to="/page/tos" className="text-white underline hover:text-accent-hover">
                     пользовательским соглашением
                   </Link>{' '}
                   и моментальной выдачей лицензии.
@@ -505,7 +505,7 @@ export const ProductDetailPage: React.FC = () => {
               </button>
             </form>
           ) : (
-            <div className="border border-[#D44B1E]/50 bg-[#090A0D] p-5 text-center space-y-4">
+            <div className="border border-accent/50 bg-surface-void p-5 text-center space-y-4">
               <CrtMascot size="compact" moodOverride="sleep" statusLine="POOL_EMPTY :: [X_X]" />
               <div className="space-y-1">
                 <h3 className="heading-card font-extrabold uppercase text-white">

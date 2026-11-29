@@ -34,7 +34,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
 
   return (
     <div className="max-w-xl mx-auto py-6 sm:py-10 px-4">
-      <div className="border border-[#202530] bg-[#0D0F14]">
+      <div className="border border-line bg-surface-cell">
         <div className="p-5 sm:p-8 space-y-5">
           <div className="text-center space-y-1">
             <h1 className="heading-section font-extrabold uppercase text-white">{heading}</h1>
@@ -45,12 +45,12 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
 
           <CrtMascot size="compact" statusLine="AWAITING_AUTH_TOKEN" />
 
-          <div className="grid grid-cols-2 border border-[#202530] divide-x divide-[#202530]">
+          <div className="grid grid-cols-2 border border-line divide-x divide-line">
             <button
               type="button"
               onClick={() => setTab('telegram')}
               className={`py-2.5 sm:py-3 font-tech-mono text-[11px] sm:text-xs uppercase cursor-pointer ${
-                tab === 'telegram' ? 'bg-[#D44B1E] text-black font-bold' : 'bg-[#090A0D] text-gray-400'
+                tab === 'telegram' ? 'bg-accent text-black font-bold' : 'bg-surface-void text-gray-400'
               }`}
             >
               Telegram
@@ -59,7 +59,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
               type="button"
               onClick={() => setTab('password')}
               className={`py-2.5 sm:py-3 font-tech-mono text-[11px] sm:text-xs uppercase cursor-pointer ${
-                tab === 'password' ? 'bg-[#D44B1E] text-black font-bold' : 'bg-[#090A0D] text-gray-400'
+                tab === 'password' ? 'bg-accent text-black font-bold' : 'bg-surface-void text-gray-400'
               }`}
             >
               Логин + пароль
@@ -67,7 +67,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
           </div>
 
           {tab === 'telegram' ? (
-            <div className="border border-[#202530] bg-[#090A0D] p-4 sm:p-5 text-center space-y-3">
+            <div className="border border-line bg-surface-void p-4 sm:p-5 text-center space-y-3">
               <a
                 href="https://t.me/resellltdbot?start=auth_brutalist"
                 target="_blank"
@@ -96,7 +96,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
                 value={loginVal}
                 onChange={(e) => setLoginVal(e.target.value)}
                 placeholder="Логин или e-mail..."
-                className="w-full border border-[#202530] bg-[#090A0D] px-3.5 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-[#D44B1E]"
+                className="w-full border border-line bg-surface-void px-3.5 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-accent"
               />
               <input
                 type="password"
@@ -104,7 +104,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
                 value={passVal}
                 onChange={(e) => setPassVal(e.target.value)}
                 placeholder="Пароль..."
-                className="w-full border border-[#202530] bg-[#090A0D] px-3.5 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-[#D44B1E]"
+                className="w-full border border-line bg-surface-void px-3.5 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-accent"
               />
               <button
                 type="submit"
@@ -115,7 +115,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
             </form>
           )}
 
-          <div className="pt-4 border-t border-[#202530] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="pt-4 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3">
             <span className="font-tech-mono text-[11px] text-gray-500">
               Для превью кабинета и тикетов:
             </span>
@@ -154,7 +154,7 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <div className="w-full">
-      <section className="p-4 sm:p-8 lg:p-10 border-b border-[#202530] bg-[#0D0F14] flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+      <section className="p-4 sm:p-8 lg:p-10 border-b border-line bg-surface-cell flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
         <div className="space-y-1">
           <span className="font-tech-mono text-[11px] text-[#38B87C] block">
             {user.telegramHandle} · Баланс: {user.balanceRub} ₽
@@ -179,15 +179,15 @@ export const ProfilePage: React.FC = () => {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-[#222733]">
+      <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-line">
         {licenses.map((lic) => (
           <div
             key={lic.id}
-            className="border-b border-r border-[#222733] bg-[#090A0D] p-6 space-y-4"
+            className="border-b border-r border-line bg-surface-void p-6 space-y-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="font-tech-mono text-[10px] uppercase text-[#D44B1E]">
+                <span className="font-tech-mono text-[10px] uppercase text-accent-text">
                   [{lic.projectName}] · ORDER #{lic.orderNumber}
                 </span>
                 <h2 className="font-brutal text-xl font-extrabold uppercase text-white">
@@ -198,7 +198,7 @@ export const ProfilePage: React.FC = () => {
               <DeliveryBadge method={lic.deliveryMethod} />
             </div>
 
-            <div className="border border-[#222733] bg-[#0D0F14] p-3.5 flex items-center justify-between gap-3">
+            <div className="border border-line bg-surface-cell p-3.5 flex items-center justify-between gap-3">
               <code className="font-tech-mono text-xs text-[#26A669] truncate">
                 {lic.licenseValue}
               </code>
@@ -224,7 +224,7 @@ export const ProfilePage: React.FC = () => {
             <div className="flex items-center justify-between font-tech-mono text-[11px] text-gray-500">
               <span>ВЫДАН: {lic.purchasedAt}</span>
               <span>СРОК: ДО {lic.expiresAt}</span>
-              <Link to={`/product/${lic.productSlug}`} className="text-[#D44B1E] hover:underline">
+              <Link to={`/product/${lic.productSlug}`} className="text-accent-text hover:underline">
                 ГАЙД ↗
               </Link>
             </div>
@@ -301,7 +301,7 @@ export const TicketsPage: React.FC = () => {
 
   return (
     <div className="w-full">
-      <section className="p-4 sm:p-6 sm:px-8 border-b border-[#202530] bg-[#0D0F14] flex flex-wrap items-center justify-between gap-3">
+      <section className="p-4 sm:p-6 sm:px-8 border-b border-line bg-surface-cell flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-tech-mono text-[11px] text-[#38B87C] block">Поддержка 24/7</span>
           <h1 className="heading-page font-extrabold uppercase text-white">Тикеты и поддержка</h1>
@@ -319,14 +319,14 @@ export const TicketsPage: React.FC = () => {
       {isNewOpen && (
         <form
           onSubmit={createTicket}
-          className="p-5 border-b border-[#D44B1E] bg-[#0B0D12] flex flex-col sm:flex-row gap-3"
+          className="p-5 border-b border-accent bg-surface-subtle flex flex-col sm:flex-row gap-3"
         >
           <input
             type="text"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="ТЕМА ОБРАЩЕНИЯ (НОМЕР ЗАКАЗА, СБРОС HWID, API)..."
-            className="flex-1 border border-[#222733] bg-[#090A0D] px-4 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-[#D44B1E]"
+            className="flex-1 border border-line bg-surface-void px-4 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-accent"
           />
           <button type="submit" className="chamfer-orange px-6 py-2.5 font-tech-mono text-xs uppercase">
             ОТПРАВИТЬ
@@ -334,19 +334,19 @@ export const TicketsPage: React.FC = () => {
         </form>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#222733] min-h-[460px]">
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#222733] divide-y divide-[#222733] bg-[#0B0D12]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-line min-h-[460px]">
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-line divide-y divide-line bg-surface-subtle">
           {tickets.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setActiveId(t.id)}
               className={`w-full p-5 text-left transition-colors cursor-pointer ${
-                t.id === activeTicket.id ? 'bg-[#151A26] border-l-2 border-l-[#D44B1E]' : 'hover:bg-[#11141D]'
+                t.id === activeTicket.id ? 'bg-surface-hover border-l-2 border-l-accent' : 'hover:bg-surface-hover'
               }`}
             >
               <div className="flex justify-between font-tech-mono text-[10px] mb-1">
-                <span className="text-[#D44B1E] font-bold">#{t.id}</span>
+                <span className="text-accent-text font-bold">#{t.id}</span>
                 <span className="text-[#26A669] uppercase">{t.status}</span>
               </div>
               <div className="font-brutal text-sm font-bold uppercase text-white line-clamp-2">
@@ -356,9 +356,9 @@ export const TicketsPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="lg:col-span-8 flex flex-col justify-between bg-[#090A0D]">
+        <div className="lg:col-span-8 flex flex-col justify-between bg-surface-void">
           <div className="p-6 space-y-4">
-            <div className="pb-3 border-b border-[#222733] font-brutal text-lg font-bold uppercase text-white">
+            <div className="pb-3 border-b border-line font-brutal text-lg font-bold uppercase text-white">
               {activeTicket.subject}
             </div>
             <div className="space-y-3 max-h-[320px] overflow-y-auto">
@@ -368,11 +368,11 @@ export const TicketsPage: React.FC = () => {
                   className={`p-4 border text-sm max-w-[85%] ${
                     m.sender === 'operator'
                       ? 'border-[#26A669]/40 bg-[#0D1512] mr-auto'
-                      : 'border-[#222733] bg-[#0D0F14] ml-auto'
+                      : 'border-line bg-surface-cell ml-auto'
                   }`}
                 >
                   <div className="flex justify-between gap-4 font-tech-mono text-[10px] text-gray-500 mb-1">
-                    <span className={m.sender === 'operator' ? 'text-[#26A669]' : 'text-[#D44B1E]'}>
+                    <span className={m.sender === 'operator' ? 'text-[#26A669]' : 'text-accent-text'}>
                       {m.authorName}
                     </span>
                     <span>{m.timestamp}</span>
@@ -383,13 +383,13 @@ export const TicketsPage: React.FC = () => {
             </div>
           </div>
 
-          <form onSubmit={sendMsg} className="p-4 border-t border-[#222733] bg-[#0D0F14] flex gap-2.5">
+          <form onSubmit={sendMsg} className="p-4 border-t border-line bg-surface-cell flex gap-2.5">
             <input
               type="text"
               value={reply}
               onChange={(e) => setReply(e.target.value)}
               placeholder="СООБЩЕНИЕ ОПЕРАТОРУ..."
-              className="flex-1 border border-[#222733] bg-[#090A0D] px-4 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-[#D44B1E]"
+              className="flex-1 border border-line bg-surface-void px-4 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-accent"
             />
             <button type="submit" className="chamfer-orange px-5 py-2.5 font-tech-mono text-xs uppercase">
               <Send className="h-3.5 w-3.5" />

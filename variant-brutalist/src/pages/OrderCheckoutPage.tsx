@@ -33,9 +33,9 @@ export const OrderCheckoutPage: React.FC = () => {
 
   return (
     <div className="max-w-2xl mx-auto py-12 px-4">
-      <div className="border border-[#222733] bg-[#0D0F14]">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#222733] bg-[#090A0D] font-tech-mono text-xs uppercase">
-          <span className="text-[#D44B1E] font-bold">// DISPATCH_ORDER :: #{orderId}</span>
+      <div className="border border-line bg-surface-cell">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line bg-surface-void font-tech-mono text-xs uppercase">
+          <span className="text-accent-text font-bold">// DISPATCH_ORDER :: #{orderId}</span>
           <span className="text-[#26A669]">[{gateway}]</span>
         </div>
 
@@ -47,12 +47,12 @@ export const OrderCheckoutPage: React.FC = () => {
           />
 
           {stage === 'processing' ? (
-            <div className="border border-[#222733] bg-[#090A0D] p-6 text-center font-tech-mono text-xs text-[#26A669] animate-pulse">
+            <div className="border border-line bg-surface-void p-6 text-center font-tech-mono text-xs text-[#26A669] animate-pulse">
               ПРОВЕРКА ТРАНЗАКЦИИ И РЕЗЕРВИРОВАНИЕ КЛЮЧА...
             </div>
           ) : (
             <div className="space-y-5">
-              <div className="border border-[#26A669]/50 bg-[#090A0D] p-5 space-y-3">
+              <div className="border border-[#26A669]/50 bg-surface-void p-5 space-y-3">
                 <div className="flex justify-between font-tech-mono text-xs text-gray-400">
                   <span>
                     {productTitle} · {tariffLabel}
@@ -60,7 +60,7 @@ export const OrderCheckoutPage: React.FC = () => {
                   <span className="text-white font-bold">{amount} RUB</span>
                 </div>
 
-                <div className="border border-[#222733] bg-[#050608] p-3.5 flex items-center justify-between gap-3">
+                <div className="border border-line bg-surface-inset p-3.5 flex items-center justify-between gap-3">
                   <code className="font-tech-mono text-xs sm:text-sm text-[#26A669] break-all">
                     {licenseKey}
                   </code>

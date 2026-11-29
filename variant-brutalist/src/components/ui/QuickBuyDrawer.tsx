@@ -96,20 +96,20 @@ export const QuickBuyDrawer: React.FC = () => {
       onClick={closeQuickBuy}
     >
       <div
-        className="h-full w-full max-w-md border-l border-[#222733] bg-[#090A0D] flex flex-col justify-between overflow-y-auto"
+        className="h-full w-full max-w-md border-l border-line bg-surface-base flex flex-col justify-between overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
           {/* Top Drawer Bar */}
-          <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-[#202530] bg-[#0D0F14]">
+          <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-line bg-surface-cell">
             <div className="flex items-center gap-2 font-tech-mono text-xs uppercase tracking-wider text-gray-200 font-bold">
-              <Zap className="h-3.5 w-3.5 text-[#D44B1E]" />
+              <Zap className="h-3.5 w-3.5 text-accent-text" />
               <span>Быстрый заказ</span>
             </div>
             <button
               type="button"
               onClick={closeQuickBuy}
-              className="border border-[#282F3E] p-1 text-gray-400 hover:border-[#D44B1E] hover:text-white cursor-pointer"
+              className="border border-line-strong p-1 text-gray-400 hover:border-accent hover:text-white cursor-pointer"
               aria-label="Закрыть панель быстрого заказа"
             >
               <X className="h-4 w-4" />
@@ -117,7 +117,7 @@ export const QuickBuyDrawer: React.FC = () => {
           </div>
 
           {/* Product Summary Cell */}
-          <div className="p-4 sm:p-5 border-b border-[#202530] space-y-2.5 bg-[#0C0E13]">
+          <div className="p-4 sm:p-5 border-b border-line space-y-2.5 bg-surface-subtle">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <StatusLedBadge status={quickBuyProduct.status} />
               <DeliveryBadge method={quickBuyProduct.deliveryMethod} />
@@ -148,7 +148,7 @@ export const QuickBuyDrawer: React.FC = () => {
               <span className="font-tech-mono text-[11px] uppercase tracking-wider text-gray-400 block">
                 Длительность подписки:
               </span>
-              <div className="divide-y divide-[#222733] border border-[#222733]">
+              <div className="divide-y divide-line border border-line">
                 {quickBuyProduct.tariffs.map((t) => {
                   const selected = t.id === selectedTariff.id;
                   return (
@@ -158,8 +158,8 @@ export const QuickBuyDrawer: React.FC = () => {
                       onClick={() => setSelectedTariffId(t.id)}
                       className={`w-full px-4 py-3 text-left flex items-center justify-between transition-colors cursor-pointer ${
                         selected
-                          ? 'bg-[#B84118] text-white font-bold'
-                          : 'bg-[#0D0F14] text-gray-200 hover:bg-[#151923]'
+                          ? 'bg-accent-row text-white font-bold'
+                          : 'bg-surface-cell text-gray-200 hover:bg-surface-hover'
                       }`}
                     >
                       <div>
@@ -206,7 +206,7 @@ export const QuickBuyDrawer: React.FC = () => {
                         setErrorText('');
                       }}
                       placeholder="Точный никнейм..."
-                      className="w-full border border-[#4E95B8]/50 bg-[#0D0F14] px-3.5 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-[#4E95B8]"
+                      className="w-full border border-[#4E95B8]/50 bg-surface-cell px-3.5 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-[#4E95B8]"
                     />
                   </div>
                 )}
@@ -217,7 +217,7 @@ export const QuickBuyDrawer: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setPromoInput('FAYZER10')}
-                      className="text-[#D44B1E] hover:underline cursor-pointer"
+                      className="text-accent-text hover:underline cursor-pointer"
                     >
                       [FAYZER10 -10%]
                     </button>
@@ -227,7 +227,7 @@ export const QuickBuyDrawer: React.FC = () => {
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="ПРОМОКОД..."
-                    className="w-full border border-[#222733] bg-[#0D0F14] px-3.5 py-2 font-tech-mono text-xs text-white focus:outline-none focus:border-[#D44B1E]"
+                    className="w-full border border-line bg-surface-cell px-3.5 py-2 font-tech-mono text-xs text-white focus:outline-none focus:border-accent"
                   />
                   {promoObj && (
                     <div className="font-tech-mono text-[10px] text-[#26A669] flex items-center gap-1">
@@ -246,7 +246,7 @@ export const QuickBuyDrawer: React.FC = () => {
                       className={`px-3 py-2 border font-tech-mono text-[11px] uppercase flex items-center justify-between cursor-pointer ${
                         gateway === gw
                           ? 'border-[#26A669] bg-[#26A669]/10 text-[#26A669]'
-                          : 'border-[#222733] bg-[#0D0F14] text-gray-400'
+                          : 'border-line bg-surface-cell text-gray-400'
                       }`}
                     >
                       <span>{gw}</span>
@@ -262,7 +262,7 @@ export const QuickBuyDrawer: React.FC = () => {
                   </div>
                 )}
 
-                <div className="border border-[#222733] bg-[#0D0F14] p-4 font-tech-mono">
+                <div className="border border-line bg-surface-cell p-4 font-tech-mono">
                   <div className="flex items-baseline justify-between">
                     <span className="text-xs uppercase text-gray-400">К ОПЛАТЕ:</span>
                     <span className="text-2xl font-bold text-white">{totalRub} RUB</span>
@@ -277,7 +277,7 @@ export const QuickBuyDrawer: React.FC = () => {
                 </button>
               </form>
             ) : (
-              <div className="border border-[#D44B1E]/50 bg-[#0D0F14] p-5 text-center space-y-3">
+              <div className="border border-accent/50 bg-surface-cell p-5 text-center space-y-3">
                 <CrtMascot size="compact" moodOverride="sleep" statusLine="RESTOCK_QUEUE" />
                 <p className="font-tech-mono text-xs text-gray-300">
                   КЛЮЧИ ЭТОГО СЛОТА РАСКУПЛЕНЫ. ПОДКЛЮЧИТЕ ПУШ-АЛЕРТ В TELEGRAM:
@@ -297,7 +297,7 @@ export const QuickBuyDrawer: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-5 py-3 border-t border-[#222733] bg-[#090A0D] font-tech-mono text-[10px] text-gray-500 flex justify-between">
+        <div className="px-5 py-3 border-t border-line bg-surface-base font-tech-mono text-[10px] text-gray-500 flex justify-between">
           <span>100% ГАРАНТИЯ ВАЛИДНОСТИ</span>
           <span>ВЫДАЧА &lt; 60 СЕК</span>
         </div>
