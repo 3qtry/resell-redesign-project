@@ -79,7 +79,9 @@ export const CrtMascot: React.FC<CrtMascotProps> = ({
     <div
       ref={containerRef}
       className={`relative select-none ${
-        size === 'poster' ? 'w-full mx-auto' : 'w-[190px] sm:w-[215px] mx-auto'
+        size === 'poster'
+          ? 'w-[250px] sm:w-[335px] lg:w-[385px] xl:w-[420px] mx-auto'
+          : 'w-[190px] sm:w-[215px] mx-auto'
       }`}
     >
 

@@ -125,36 +125,9 @@
   text-rendering: geometricPrecision;
 }
 
-/* Lockup-invariant container-query scaling + dedicated static GPU layers so
-   overlapping animations never trigger Chromium subpixel/layer-squashing pulses */
-.poster-stage-cqw {
-  container-type: inline-size;
-  aspect-ratio: 1120 / 338;
-  isolation: isolate;
-  contain: layout style;
-}
-
-.poster-word-fayzer {
-  font-size: 15.6cqw;
-  right: calc(50% + 12.3cqw);
-  top: 2.5%;
+/* Dedicated static GPU layer utility to prevent compositor squashing pulses */
+.gpu-layer-locked {
   transform: translate3d(0, 0, 0);
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.poster-word-resell {
-  font-size: 15.6cqw;
-  left: calc(50% + 10cqw);
-  bottom: 2.5%;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.poster-mascot-slot {
-  width: 37.5cqw;
-  isolation: isolate;
   will-change: transform;
   backface-visibility: hidden;
 }

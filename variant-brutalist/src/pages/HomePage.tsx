@@ -55,48 +55,31 @@ export const HomePage: React.FC = () => {
           <span className="text-gray-500 hidden md:inline">Выдача &lt; 60 сек</span>
         </div>
 
-        {/* Poster Centerpiece: Fixed-Coordinate SVG Typography (`z-10`) + Foreground 3D CRT (`z-20`) */}
-        <div className="relative py-4 sm:py-5 px-4 sm:px-8">
-          <div className="poster-stage-cqw relative mx-auto w-full max-w-[1120px]">
-            <svg
-              viewBox="0 0 1120 338"
+        {/* Poster Centerpiece: Bold Full-Scale Welcome Feature (Zero Pulse, Full Presence on Mobile & Desktop) */}
+        <div className="relative py-5 sm:py-6 lg:py-5 px-4 sm:px-8">
+          <div
+            style={{ isolation: 'isolate' }}
+            className="relative w-full lg:h-[315px] xl:h-[342px] flex flex-col justify-between items-center"
+          >
+            <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-0 z-10 h-full w-full block overflow-visible"
-              style={{
-                transform: 'translate3d(0, 0, 0)',
-                willChange: 'transform',
-                backfaceVisibility: 'hidden',
-              }}
+              className="gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:top-2 xl:top-2.5 lg:right-[calc(50%+122px)] xl:right-[calc(50%+138px)] z-10 self-start pl-1 lg:pl-0 whitespace-nowrap font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-[#E5E7EB]/90 text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]"
             >
-              <text
-                x="422"
-                y="138"
-                textAnchor="end"
-                fill="#E5E7EB"
-                fillOpacity="0.9"
-                fontSize="176"
-                fontWeight="900"
-                letterSpacing="3"
-                className="font-poster-pixel uppercase"
-              >
-                FAYZER
-              </text>
-              <text
-                x="672"
-                y="324"
-                textAnchor="start"
-                fill="#D44B1E"
-                fontSize="176"
-                fontWeight="900"
-                letterSpacing="3"
-                className="font-poster-pixel uppercase"
-              >
-                RESELL
-              </text>
-            </svg>
+              FAYZER
+            </div>
 
-            <div className="poster-mascot-slot absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+            <div
+              style={{ isolation: 'isolate', willChange: 'transform', backfaceVisibility: 'hidden' }}
+              className="relative lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 z-20 -mt-9 -mb-9 sm:-mt-12 sm:-mb-12 lg:m-0"
+            >
               <CrtMascot size="poster" statusLine="KEY_POOL :: <60S READY" />
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:bottom-2 xl:bottom-2.5 lg:left-[calc(50%+102px)] xl:left-[calc(50%+112px)] z-10 self-end pr-1 lg:pr-0 whitespace-nowrap text-right font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-[#D44B1E] text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]"
+            >
+              RESELL
             </div>
           </div>
 
