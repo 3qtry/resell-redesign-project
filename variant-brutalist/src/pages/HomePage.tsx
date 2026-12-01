@@ -40,7 +40,7 @@ export const HomePage: React.FC = () => {
           setHeroGlitching(false);
           scheduleNext();
         }, 420);
-      }, 5000);
+      }, 3000);
     };
 
     scheduleNext();
