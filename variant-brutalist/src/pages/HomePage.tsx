@@ -52,13 +52,13 @@ export const HomePage: React.FC = () => {
     };
   }, []);
 
-  const topPosterText = heroScene === 'tg' ? 'BUY' : 'FAYZER';
-  const bottomPosterText = heroScene === 'tg' ? 'IN TG' : 'RESELL';
+  const topPosterText = heroScene === 'tg' ? 'BUY IN' : 'FAYZER';
+  const bottomPosterText = heroScene === 'tg' ? 'TELEGRAM' : 'RESELL';
 
   const renderBottomPosterContent = () =>
     heroScene === 'tg' ? (
       <span className="inline-flex items-baseline">
-        <span>IN T</span>
+        <span>TELE</span>
         <svg
           viewBox="0 0 6 12"
           aria-hidden="true"
@@ -68,6 +68,7 @@ export const HomePage: React.FC = () => {
             height: '0.704em',
             width: '0.352em',
             marginLeft: '0.04em',
+            marginRight: '0.04em',
             verticalAlign: 'baseline',
             position: 'relative',
             top: '0.032em',
@@ -79,6 +80,7 @@ export const HomePage: React.FC = () => {
             d="M1 0H5V1H6V3H4V2H2V10H4V8H3V6H6V11H5V12H1V11H0V1H1V0Z"
           />
         </svg>
+        <span>RAM</span>
       </span>
     ) : (
       'RESELL'
@@ -150,7 +152,11 @@ export const HomePage: React.FC = () => {
               data-text={heroScene === 'tg' ? '' : bottomPosterText}
               className={`poster-glitch-text poster-glitch-text--accent ${
                 heroGlitching ? 'is-glitching' : ''
-              } gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:bottom-2 xl:bottom-2.5 lg:left-[calc(50%+102px)] xl:left-[calc(50%+112px)] z-10 self-end pr-1 lg:pr-0 whitespace-nowrap text-right font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-accent text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]`}
+              } gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:bottom-2 xl:bottom-2.5 ${
+                heroScene === 'tg'
+                  ? 'lg:left-[calc(50%+126px)] xl:left-[calc(50%+144px)] text-[66px] sm:text-[106px] lg:text-[112px] xl:text-[146px] 2xl:text-[168px]'
+                  : 'lg:left-[calc(50%+102px)] xl:left-[calc(50%+112px)] text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]'
+              } z-10 self-end pr-1 lg:pr-0 whitespace-nowrap text-right font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-accent`}
             >
               {renderBottomPosterContent()}
               {heroGlitching && heroScene === 'tg' && (
