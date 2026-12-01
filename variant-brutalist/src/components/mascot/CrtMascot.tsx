@@ -6,6 +6,8 @@ interface CrtMascotProps {
   moodOverride?: MascotMood;
   size?: 'poster' | 'compact';
   statusLine?: string;
+  screenMode?: 'eyes' | 'telegram';
+  glitching?: boolean;
 }
 
 const MOOD_CAPTIONS: Record<MascotMood, string> = {
@@ -28,6 +30,8 @@ export const CrtMascot: React.FC<CrtMascotProps> = ({
   moodOverride,
   size = 'poster',
   statusLine,
+  screenMode = 'eyes',
+  glitching = false,
 }) => {
   const { mascotMood, setMascotMood } = useDeck();
   const activeMood = moodOverride ?? mascotMood;
@@ -119,14 +123,14 @@ export const CrtMascot: React.FC<CrtMascotProps> = ({
         >
           <svg
             viewBox="0 0 120 88"
-            className="h-full w-full block"
+            className={`h-full w-full block ${glitching ? 'crt-screen-glitch' : ''}`}
             preserveAspectRatio="xMidYMid meet"
           >
             {/* Top Telemetry Row — fixed inside 120x88 coordinate space, never wraps */}
             <g opacity="0.82" fill={phosphorColor} className="font-tech-mono">
               <circle cx="11" cy="11.5" r="2" />
               <text x="16" y="14" fontSize="7.2" fontWeight="600" letterSpacing="0.6">
-                CRT-01
+                {screenMode === 'telegram' ? 'TG-BOT' : 'CRT-01'}
               </text>
               <text
                 x="110"
@@ -140,73 +144,96 @@ export const CrtMascot: React.FC<CrtMascotProps> = ({
               </text>
             </g>
 
-            {/* Center Cursor-Tracking Pixel Eyes (fixed 36x20 filter bounds so blinking never shifts drop-shadow region) */}
-            <g
-              className="phosphor-glow"
-              shapeRendering="crispEdges"
-              style={{
-                willChange: 'transform',
-                transform: `translate3d(${20.4 + eyeOffset.x * 1.35}px, ${22 + eyeOffset.y * 1.25}px, 0) scale(2.2)`,
-                transition: 'transform 90ms ease-out',
-              }}
-            >
-              <rect x="0" y="0" width="36" height="20" fill="rgba(0,0,0,0.001)" />
-              {isBlinking && activeMood !== 'sleep' ? (
-                <g fill={phosphorColor}>
-                  <rect x="7" y="9" width="7" height="2" />
-                  <rect x="22" y="9" width="7" height="2" />
-                </g>
-              ) : activeMood === 'sleep' ? (
-                <g fill={phosphorColor}>
-                  <rect x="7" y="6" width="2" height="2" />
-                  <rect x="11" y="6" width="2" height="2" />
-                  <rect x="9" y="8" width="2" height="2" />
-                  <rect x="7" y="10" width="2" height="2" />
-                  <rect x="11" y="10" width="2" height="2" />
+            {screenMode === 'telegram' ? (
+              /* Retro CRT Phosphor-Green Telegram Paper Plane */
+              <g
+                className="phosphor-glow"
+                style={{
+                  willChange: 'transform',
+                  transform: `translate3d(${37.5 + eyeOffset.x * 0.75}px, ${21.5 + eyeOffset.y * 0.65}px, 0) scale(1.88)`,
+                  transition: 'transform 90ms ease-out',
+                }}
+              >
+                <rect x="0" y="0" width="24" height="24" fill="rgba(0,0,0,0.001)" />
+                {/* Main glowing phosphor-green paper airplane wings */}
+                <path
+                  d="M21.8 3.2L2.1 10.9c-.8.3-.8 1.5.1 1.7l4.8 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.7-2.6 5.1 3.7c.7.5 1.7.1 1.9-.7L23.4 4.6c.2-1-.7-1.8-1.6-1.4z"
+                  fill={phosphorColor}
+                />
+                {/* Deep CRT inner fold crease for unmistakable Telegram silhouette */}
+                <path d="M8.8 13.7L19.8 6.5L11.4 15.2L10.6 19.3Z" fill="#07281A" />
+                {/* Secondary shadow fold facet */}
+                <path d="M11.4 15.2L13.8 16.9L10.6 19.3Z" fill="#135A39" />
+              </g>
+            ) : (
+              /* Center Cursor-Tracking Pixel Eyes (fixed 36x20 filter bounds so blinking never shifts drop-shadow region) */
+              <g
+                className="phosphor-glow"
+                shapeRendering="crispEdges"
+                style={{
+                  willChange: 'transform',
+                  transform: `translate3d(${20.4 + eyeOffset.x * 1.35}px, ${22 + eyeOffset.y * 1.25}px, 0) scale(2.2)`,
+                  transition: 'transform 90ms ease-out',
+                }}
+              >
+                <rect x="0" y="0" width="36" height="20" fill="rgba(0,0,0,0.001)" />
+                {isBlinking && activeMood !== 'sleep' ? (
+                  <g fill={phosphorColor}>
+                    <rect x="7" y="9" width="7" height="2" />
+                    <rect x="22" y="9" width="7" height="2" />
+                  </g>
+                ) : activeMood === 'sleep' ? (
+                  <g fill={phosphorColor}>
+                    <rect x="7" y="6" width="2" height="2" />
+                    <rect x="11" y="6" width="2" height="2" />
+                    <rect x="9" y="8" width="2" height="2" />
+                    <rect x="7" y="10" width="2" height="2" />
+                    <rect x="11" y="10" width="2" height="2" />
 
-                  <rect x="22" y="6" width="2" height="2" />
-                  <rect x="26" y="6" width="2" height="2" />
-                  <rect x="24" y="8" width="2" height="2" />
-                  <rect x="22" y="10" width="2" height="2" />
-                  <rect x="26" y="10" width="2" height="2" />
+                    <rect x="22" y="6" width="2" height="2" />
+                    <rect x="26" y="6" width="2" height="2" />
+                    <rect x="24" y="8" width="2" height="2" />
+                    <rect x="22" y="10" width="2" height="2" />
+                    <rect x="26" y="10" width="2" height="2" />
 
-                  <rect x="14" y="14" width="8" height="2" />
-                </g>
-              ) : activeMood === 'happy' || activeMood === 'love' ? (
-                <g fill={phosphorColor}>
-                  <rect x="7" y="8" width="2" height="2" />
-                  <rect x="9" y="6" width="3" height="2" />
-                  <rect x="12" y="8" width="2" height="2" />
+                    <rect x="14" y="14" width="8" height="2" />
+                  </g>
+                ) : activeMood === 'happy' || activeMood === 'love' ? (
+                  <g fill={phosphorColor}>
+                    <rect x="7" y="8" width="2" height="2" />
+                    <rect x="9" y="6" width="3" height="2" />
+                    <rect x="12" y="8" width="2" height="2" />
 
-                  <rect x="22" y="8" width="2" height="2" />
-                  <rect x="24" y="6" width="3" height="2" />
-                  <rect x="27" y="8" width="2" height="2" />
+                    <rect x="22" y="8" width="2" height="2" />
+                    <rect x="24" y="6" width="3" height="2" />
+                    <rect x="27" y="8" width="2" height="2" />
 
-                  <rect x="14" y="13" width="2" height="2" />
-                  <rect x="16" y="15" width="4" height="2" />
-                  <rect x="20" y="13" width="2" height="2" />
-                </g>
-              ) : activeMood === 'search' ? (
-                <g fill={phosphorColor}>
-                  <rect x="7" y="5" width="7" height="2" />
-                  <rect x="7" y="12" width="7" height="2" />
-                  <rect x="7" y="7" width="2" height="5" />
-                  <rect x="12" y="7" width="2" height="5" />
-                  <rect x="9" y="8" width="3" height="3" />
+                    <rect x="14" y="13" width="2" height="2" />
+                    <rect x="16" y="15" width="4" height="2" />
+                    <rect x="20" y="13" width="2" height="2" />
+                  </g>
+                ) : activeMood === 'search' ? (
+                  <g fill={phosphorColor}>
+                    <rect x="7" y="5" width="7" height="2" />
+                    <rect x="7" y="12" width="7" height="2" />
+                    <rect x="7" y="7" width="2" height="5" />
+                    <rect x="12" y="7" width="2" height="5" />
+                    <rect x="9" y="8" width="3" height="3" />
 
-                  <rect x="22" y="5" width="7" height="2" />
-                  <rect x="22" y="12" width="7" height="2" />
-                  <rect x="22" y="7" width="2" height="5" />
-                  <rect x="27" y="7" width="2" height="5" />
-                  <rect x="24" y="8" width="3" height="3" />
-                </g>
-              ) : (
-                <g fill={phosphorColor}>
-                  <rect x="9" y="4" width="4" height="11" />
-                  <rect x="23" y="4" width="4" height="11" />
-                </g>
-              )}
-            </g>
+                    <rect x="22" y="5" width="7" height="2" />
+                    <rect x="22" y="12" width="7" height="2" />
+                    <rect x="22" y="7" width="2" height="5" />
+                    <rect x="27" y="7" width="2" height="5" />
+                    <rect x="24" y="8" width="3" height="3" />
+                  </g>
+                ) : (
+                  <g fill={phosphorColor}>
+                    <rect x="9" y="4" width="4" height="11" />
+                    <rect x="23" y="4" width="4" height="11" />
+                  </g>
+                )}
+              </g>
+            )}
 
             {/* Bottom Telemetry Caption — centered, single-line, proportionally scaled */}
             <text
@@ -223,6 +250,10 @@ export const CrtMascot: React.FC<CrtMascotProps> = ({
               {caption}
             </text>
           </svg>
+
+          {glitching && (
+            <div className="pointer-events-none absolute inset-0 crt-glitch-bars" />
+          )}
 
           <div className="pointer-events-none absolute inset-0 crt-scanlines opacity-55" />
         </div>

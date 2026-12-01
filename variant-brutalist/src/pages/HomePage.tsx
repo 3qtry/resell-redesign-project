@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -22,6 +22,67 @@ export const HomePage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'matrix' | 'index'>('matrix');
   const [hoveredControlKey, setHoveredControlKey] = useState<'ctrl' | 'cmd' | null>(null);
   const [newsExpanded, setNewsExpanded] = useState<boolean>(false);
+  const [heroScene, setHeroScene] = useState<'brand' | 'tg'>('brand');
+  const [heroGlitching, setHeroGlitching] = useState<boolean>(false);
+
+  useEffect(() => {
+    let swapTimer: number | undefined;
+    let endTimer: number | undefined;
+    let holdTimer: number | undefined;
+
+    const scheduleNext = () => {
+      holdTimer = window.setTimeout(() => {
+        setHeroGlitching(true);
+        swapTimer = window.setTimeout(() => {
+          setHeroScene((prev) => (prev === 'brand' ? 'tg' : 'brand'));
+        }, 190);
+        endTimer = window.setTimeout(() => {
+          setHeroGlitching(false);
+          scheduleNext();
+        }, 420);
+      }, 5000);
+    };
+
+    scheduleNext();
+
+    return () => {
+      if (holdTimer) window.clearTimeout(holdTimer);
+      if (swapTimer) window.clearTimeout(swapTimer);
+      if (endTimer) window.clearTimeout(endTimer);
+    };
+  }, []);
+
+  const topPosterText = heroScene === 'tg' ? 'BUY' : 'FAYZER';
+  const bottomPosterText = heroScene === 'tg' ? 'IN TG' : 'RESELL';
+
+  const renderBottomPosterContent = () =>
+    heroScene === 'tg' ? (
+      <span className="inline-flex items-baseline">
+        <span>IN T</span>
+        <svg
+          viewBox="0 0 6 12"
+          aria-hidden="true"
+          shapeRendering="crispEdges"
+          className="inline-block shrink-0"
+          style={{
+            height: '0.704em',
+            width: '0.352em',
+            marginLeft: '0.04em',
+            verticalAlign: 'baseline',
+            position: 'relative',
+            top: '0.032em',
+          }}
+        >
+          {/* Handjet-matched 6x12 pixel G with shortened upper-right tail & open middle crossbar */}
+          <path
+            fill="currentColor"
+            d="M1 0H5V1H6V3H4V2H2V10H4V8H3V6H6V11H5V12H1V11H0V1H1V0Z"
+          />
+        </svg>
+      </span>
+    ) : (
+      'RESELL'
+    );
 
   const featuredProducts = PRODUCTS.slice(0, 6);
   const yukiConfigs = PRODUCTS.filter((p) => p.projectSlug === 'yukicfg').slice(0, 4);
@@ -64,23 +125,50 @@ export const HomePage: React.FC = () => {
           >
             <div
               aria-hidden="true"
-              className="gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:top-2 xl:top-2.5 lg:right-[calc(50%+122px)] xl:right-[calc(50%+138px)] z-10 self-start pl-1 lg:pl-0 whitespace-nowrap font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-[#E5E7EB]/90 text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]"
+              data-text={topPosterText}
+              className={`poster-glitch-text ${
+                heroGlitching ? 'is-glitching' : ''
+              } gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:top-2 xl:top-2.5 lg:right-[calc(50%+122px)] xl:right-[calc(50%+138px)] z-10 self-start pl-1 lg:pl-0 whitespace-nowrap font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-[#E5E7EB]/90 text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]`}
             >
-              FAYZER
+              {topPosterText}
             </div>
 
             <div
               style={{ isolation: 'isolate', willChange: 'transform', backfaceVisibility: 'hidden' }}
               className="relative lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 z-20 -mt-9 -mb-9 sm:-mt-12 sm:-mb-12 lg:m-0"
             >
-              <CrtMascot size="poster" statusLine="KEY_POOL :: <60S READY" />
+              <CrtMascot
+                size="poster"
+                screenMode={heroScene === 'tg' ? 'telegram' : 'eyes'}
+                glitching={heroGlitching}
+                statusLine={heroScene === 'tg' ? '@RESELLLTDBOT' : 'KEY_POOL :: <60S READY'}
+              />
             </div>
 
             <div
               aria-hidden="true"
-              className="gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:bottom-2 xl:bottom-2.5 lg:left-[calc(50%+102px)] xl:left-[calc(50%+112px)] z-10 self-end pr-1 lg:pr-0 whitespace-nowrap text-right font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-accent text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]"
+              data-text={heroScene === 'tg' ? '' : bottomPosterText}
+              className={`poster-glitch-text poster-glitch-text--accent ${
+                heroGlitching ? 'is-glitching' : ''
+              } gpu-layer-locked pointer-events-none select-none relative lg:absolute lg:bottom-2 xl:bottom-2.5 lg:left-[calc(50%+102px)] xl:left-[calc(50%+112px)] z-10 self-end pr-1 lg:pr-0 whitespace-nowrap text-right font-poster-pixel font-black uppercase leading-[0.78] tracking-tight text-accent text-[76px] sm:text-[120px] lg:text-[148px] xl:text-[176px]`}
             >
-              RESELL
+              {renderBottomPosterContent()}
+              {heroGlitching && heroScene === 'tg' && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="poster-glitch-layer-a pointer-events-none absolute inset-0"
+                  >
+                    {renderBottomPosterContent()}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="poster-glitch-layer-b pointer-events-none absolute inset-0"
+                  >
+                    {renderBottomPosterContent()}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
