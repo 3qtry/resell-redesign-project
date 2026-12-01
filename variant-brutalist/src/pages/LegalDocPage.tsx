@@ -4,12 +4,12 @@ import { ExternalLink } from 'lucide-react';
 import { LEGAL_PAGES } from '../data/storeData';
 import type { LegalPageData } from '../types/catalog';
 
-const DOC_TABS: Array<{ index: string; slug: LegalPageData['slug']; label: string }> = [
-  { index: '01', slug: 'faq', label: 'FAQ / База знаний' },
-  { index: '02', slug: 'delivery', label: 'Оплата и выдача' },
-  { index: '03', slug: 'tos', label: 'Пользовательское соглашение' },
-  { index: '04', slug: 'privacy', label: 'Конфиденциальность' },
-  { index: '05', slug: 'returns', label: 'Политика возвратов' },
+const DOC_TABS: Array<{ slug: LegalPageData['slug']; label: string }> = [
+  { slug: 'faq', label: 'FAQ / База знаний' },
+  { slug: 'delivery', label: 'Оплата и выдача' },
+  { slug: 'tos', label: 'Пользовательское соглашение' },
+  { slug: 'privacy', label: 'Конфиденциальность' },
+  { slug: 'returns', label: 'Политика возвратов' },
 ];
 
 export const LegalDocPage: React.FC = () => {

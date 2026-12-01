@@ -341,11 +341,15 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line">
-            {yukiConfigs.map((cfg) => (
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+            {yukiConfigs.map((cfg, idx) => (
               <div
                 key={cfg.id}
-                className="p-4 flex flex-col justify-between gap-2.5 hover:bg-surface-hover transition-colors"
+                className={`p-4 flex flex-col justify-between gap-2.5 hover:bg-surface-hover transition-colors border-line ${
+                  idx < 3 ? 'border-b xl:border-r' : ''
+                } ${idx >= 2 ? 'sm:border-b-0' : ''} ${
+                  idx % 2 === 0 ? 'sm:border-r' : ''
+                } xl:border-b-0`}
               >
                 <div>
                   <span className="font-tech-mono text-[10px] text-gray-500 block mb-1">
@@ -366,7 +370,7 @@ export const HomePage: React.FC = () => {
                     onClick={() => openQuickBuy(cfg)}
                     className="text-[11px] text-accent-text hover:underline uppercase font-bold cursor-pointer"
                   >
-                    Купить ⚡
+                    Купить
                   </button>
                 </div>
               </div>
@@ -404,43 +408,36 @@ export const HomePage: React.FC = () => {
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2">
           {[
             {
-              num: '01',
               keyTarget: 'cmd' as const,
               title: 'Прямое API подключение',
               desc: 'Для проектов с форумной выдачей подписка начисляется напрямую на ваш аккаунт по никнейму сразу после оплаты.',
             },
             {
-              num: '02',
               keyTarget: 'ctrl' as const,
               title: 'Защищённый Key Pool',
               desc: 'Ключи проходят предварительную проверку и мгновенно резервируются под ваш заказ в момент транзакции.',
             },
             {
-              num: '03',
               keyTarget: 'cmd' as const,
               title: 'Синхронизация с Telegram',
               desc: 'Все купленные ключи, инструкции запуска и история заказов доступны одновременно на сайте и в @resellltdbot.',
             },
             {
-              num: '04',
               keyTarget: 'ctrl' as const,
               title: '100% гарантия валидности',
               desc: 'Круглосуточная выдача без выходных, оперативный сброс HWID через тикеты и полная гарантия замены ключа.',
             },
           ].map((row, idx) => (
             <div
-              key={row.num}
+              key={row.title}
               onMouseEnter={() => setHoveredControlKey(row.keyTarget)}
               onMouseLeave={() => setHoveredControlKey(null)}
-              className={`p-5 sm:p-7 bg-surface-cell hover:bg-surface-hover transition-colors flex flex-col justify-between gap-3 border-line ${
+              className={`p-5 sm:p-7 bg-surface-cell hover:bg-surface-hover transition-colors flex flex-col justify-center gap-2 border-line ${
                 idx < 3 ? 'border-b' : ''
               } ${idx >= 2 ? 'sm:border-b-0' : ''} ${idx % 2 === 0 ? 'sm:border-r' : ''}`}
             >
-              <span className="font-tech-mono text-xs text-accent-text font-bold">{row.num}</span>
-              <div className="space-y-1.5">
-                <h3 className="heading-card font-extrabold uppercase text-white">{row.title}</h3>
-                <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">{row.desc}</p>
-              </div>
+              <h3 className="heading-card font-extrabold uppercase text-white">{row.title}</h3>
+              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">{row.desc}</p>
             </div>
           ))}
         </div>

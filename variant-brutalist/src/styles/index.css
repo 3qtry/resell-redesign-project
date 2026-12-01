@@ -4,7 +4,7 @@
 
 /* ==========================================================================
    FAYZER RESELL — CYBER-BRUTALIST SPINE ARCHITECTURE
-   Accent: Nordic Steel Blue (#5689A8)
+   Accent: Electric Cobalt (#3B82F6) + Crisp White CTA Text
    Background: Deep Slate + Multi-Zone Soft Radial Gradients
    Dividers: Cool Steel-Gray (rgba(163, 184, 204, 0.18))
    ========================================================================== */
@@ -25,14 +25,16 @@
   --line-color: rgba(163, 184, 204, 0.18);
   --line-strong-color: rgba(163, 184, 204, 0.28);
 
-  /* Accent: Nordic Steel Blue (#5689A8) */
-  --accent-hex: #5689a8;
-  --accent-rgb: 86 137 168;
-  --accent-hover-rgb: 103 154 185;
-  --accent-text-rgb: 114 166 198;
-  --accent-row-rgb: 38 69 89;
-  --accent-glow: rgba(86, 137, 168, 0.18);
-  --accent-keycap-filter: hue-rotate(184deg) saturate(0.52) brightness(1.02);
+  /* Accent: Electric Cobalt (#3B82F6) */
+  --accent-hex: #3b82f6;
+  --accent-rgb: 59 130 246;
+  --accent-hover-rgb: 86 150 248;
+  --accent-text-rgb: 96 165 250;
+  --accent-row-rgb: 30 62 118;
+  --accent-glow: rgba(59, 130, 246, 0.32);
+  --accent-fg: #ffffff;
+  --accent-sheen: rgba(255, 255, 255, 0.24);
+  --accent-keycap-filter: hue-rotate(196deg) saturate(0.95) brightness(1.05);
 
   --accent-phosphor: #26a669;
   --accent-cyan: #4a8db0;
@@ -43,6 +45,11 @@
   --font-poster: 'Handjet', sans-serif;
   --font-ui: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.bg-accent.text-black,
+.hover\:bg-accent:hover.hover\:text-black:hover {
+  color: #ffffff;
 }
 
 @layer base {
@@ -217,10 +224,11 @@ main .hover\:bg-surface-hover:hover {
   justify-content: center;
   gap: 0.5rem;
   background-color: rgb(var(--accent-rgb));
-  color: #090a0d;
+  color: var(--accent-fg, #090a0d);
   font-weight: 700;
   cursor: pointer;
   user-select: none;
+  box-shadow: inset 0 1px 0 var(--accent-sheen, rgba(255, 255, 255, 0.18));
   clip-path: polygon(
     10px 0%,
     100% 0%,
@@ -237,7 +245,7 @@ main .hover\:bg-surface-hover:hover {
 
 .chamfer-orange:hover {
   background-color: rgb(var(--accent-hover-rgb));
-  color: #090a0d;
+  color: var(--accent-fg, #090a0d);
 }
 
 .chamfer-orange:active {
