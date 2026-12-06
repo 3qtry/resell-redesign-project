@@ -8,7 +8,6 @@ dist/
 Thumbs.db
 .env
 .env.*
-/variant-a/
 /Redesign Plan 2.md
 /package.json
 /.gh-pages-tmp/
