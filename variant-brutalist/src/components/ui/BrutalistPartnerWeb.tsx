@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { PARTNER_PROJECTS, PRODUCTS } from '../../data/storeData';
 import type { PartnerProject } from '../../types/catalog';
+import { FayzerLogo } from './FayzerLogo';
 
 interface Point2D {
   x: number;
@@ -300,9 +301,7 @@ export const BrutalistPartnerWeb: React.FC<{ mode?: 'home' | 'page' }> = ({ mode
                 borderColor: hoveredProject ? hoveredProject.accentHex : 'var(--accent-hex)',
               }}
             >
-              <div className="mx-auto flex h-11 w-11 items-center justify-center bg-accent font-brutal text-xl font-black text-black">
-                FZ
-              </div>
+              <FayzerLogo variant="core" className="mx-auto" decorative />
               <div className="font-brutal text-lg font-extrabold uppercase text-white">
                 FAYZER CORE
               </div>

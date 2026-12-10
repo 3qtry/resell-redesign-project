@@ -10,6 +10,7 @@ import {
 import { useDeck } from '../../context/DeckContext';
 import { SearchCommandModal } from './SearchCommandModal';
 import { QuickBuyDrawer } from '../ui/QuickBuyDrawer';
+import { FayzerLogo } from '../ui/FayzerLogo';
 
 interface NavEntry {
   index: string;
@@ -90,9 +91,7 @@ export const BlueprintShell: React.FC = () => {
             to="/"
             className="group flex items-center gap-2 sm:gap-3 px-3 sm:px-4 xl:px-5 border-r border-line hover:bg-surface-hover transition-colors shrink-0"
           >
-            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center bg-accent font-brutal text-sm sm:text-base font-black text-black">
-              FZ
-            </div>
+            <FayzerLogo variant="header" decorative />
             <div className="leading-none">
               <div className="font-brutal text-sm sm:text-base font-extrabold tracking-wider text-white group-hover:text-accent-hover transition-colors">
                 FAYZER
