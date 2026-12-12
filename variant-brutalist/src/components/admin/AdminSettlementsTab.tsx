@@ -373,7 +373,7 @@ export const AdminSettlementsTab: React.FC<AdminSettlementsTabProps> = ({
                   setTxidInput(e.target.value);
                   setNotice(null);
                 }}
-                placeholder="e.g. 4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+                placeholder="e.g. example_txid_1111222233334444555566667777888899990000"
                 className="w-full border border-line bg-surface-void px-3.5 py-2.5 font-tech-mono text-xs text-white placeholder-gray-600 focus:outline-none focus:border-accent"
               />
             </div>

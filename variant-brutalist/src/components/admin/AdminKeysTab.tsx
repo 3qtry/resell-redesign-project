@@ -417,7 +417,7 @@ export const AdminKeysTab: React.FC<AdminKeysTabProps> = ({
                   setKeysTextarea(e.target.value);
                   setImportNotice(null);
                 }}
-                placeholder={'KEY-XXXX-1111-2222\nKEY-YYYY-3333-4444'}
+                placeholder={'EXAMPLE-1111-2222\nEXAMPLE-3333-4444'}
                 className="w-full border border-line bg-surface-inset px-3.5 py-3 font-tech-mono text-xs text-gray-200 placeholder-gray-600 focus:outline-none focus:border-accent leading-relaxed resize-y"
               />
             </div>

@@ -735,7 +735,7 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
                   required
                   value={manualKeyText}
                   onChange={(e) => setManualKeyText(e.target.value)}
-                  placeholder="XXXXX-XXXXX-XXXXX"
+                  placeholder="EXAMPLE-1111-2222-3333"
                   className="w-full border border-line bg-surface-cell px-3.5 py-2.5 font-tech-mono text-xs sm:text-sm text-white placeholder-gray-600 focus:outline-none focus:border-accent resize-y"
                 />
               </div>
