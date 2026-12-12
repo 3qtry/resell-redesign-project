@@ -13,6 +13,7 @@ interface BrutalistSelectProps<T extends string = string> {
   options: Array<BrutalistSelectOption<T>>;
   onChange: (nextValue: T) => void;
   prefixTag?: string;
+  size?: 'default' | 'compact';
 }
 
 /**
@@ -24,7 +25,9 @@ export function BrutalistSelect<T extends string = string>({
   options,
   onChange,
   prefixTag,
+  size = 'default',
 }: BrutalistSelectProps<T>): React.ReactElement {
+  const isCompact = size === 'compact';
   const listboxId = useId();
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -93,7 +96,9 @@ export function BrutalistSelect<T extends string = string>({
         aria-expanded={isOpen}
         aria-controls={listboxId}
         onClick={toggleOpen}
-        className={`w-full h-full min-h-[46px] px-3.5 py-2.5 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+        className={`w-full h-full ${
+          isCompact ? 'min-h-[28px] px-2.5 py-1' : 'min-h-[46px] px-3.5 py-2.5'
+        } text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
           isOpen
             ? 'bg-surface-hover text-white ring-1 ring-inset ring-accent'
             : 'bg-surface-subtle text-gray-200 hover:bg-surface-hover'
@@ -105,7 +110,11 @@ export function BrutalistSelect<T extends string = string>({
               {prefixTag}
             </span>
           )}
-          <span className="font-tech-mono text-xs uppercase tracking-wider truncate">
+          <span
+            className={`font-tech-mono ${
+              isCompact ? 'text-[10px] sm:text-[11px]' : 'text-xs'
+            } uppercase tracking-wider truncate`}
+          >
             {selectedOption?.label}
           </span>
         </span>
@@ -117,7 +126,7 @@ export function BrutalistSelect<T extends string = string>({
             </span>
           )}
           <ChevronDown
-            className={`h-4 w-4 transition-transform duration-150 ${
+            className={`${isCompact ? 'h-3.5 w-3.5' : 'h-4 w-4'} transition-transform duration-150 ${
               isOpen ? 'rotate-180 text-accent-text' : 'text-gray-500'
             }`}
           />
@@ -129,13 +138,8 @@ export function BrutalistSelect<T extends string = string>({
           id={listboxId}
           role="listbox"
           aria-label={ariaLabel}
-          className="absolute left-0 right-0 top-full z-50 border border-accent bg-surface-subtle shadow-[0_24px_48px_rgba(0,0,0,0.95)]"
+          className="absolute left-0 right-0 top-full z-50 border border-accent bg-surface-solid shadow-[0_24px_48px_rgba(0,0,0,0.95)]"
         >
-          <div className="px-3 py-1.5 border-b border-line bg-surface-base flex items-center justify-between font-tech-mono text-[10px] uppercase tracking-widest text-gray-500">
-            <span>// {ariaLabel}</span>
-            <span className="text-[#26A669]">[SELECT]</span>
-          </div>
-
           <div className="max-h-80 overflow-y-auto divide-y divide-line">
             {options.map((opt, idx) => {
               const selected = opt.value === value;
@@ -149,7 +153,9 @@ export function BrutalistSelect<T extends string = string>({
                   aria-selected={selected}
                   onMouseEnter={() => setFocusedIndex(idx)}
                   onClick={() => selectOption(opt.value)}
-                  className={`w-full px-3.5 py-2.5 text-left font-tech-mono text-xs uppercase tracking-wider flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  className={`w-full ${
+                    isCompact ? 'px-2.5 py-1.5 text-[11px]' : 'px-3.5 py-2.5 text-xs'
+                  } text-left font-tech-mono uppercase tracking-wider flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                     selected
                       ? 'bg-accent text-black font-bold'
                       : focused

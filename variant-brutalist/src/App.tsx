@@ -10,6 +10,7 @@ import { ProjectDetailPage, ProjectsListPage } from './pages/ProjectsPages';
 import { NewsListPage, NewsPostPage } from './pages/NewsPages';
 import { LegalDocPage } from './pages/LegalDocPage';
 import { LoginPage, ProfilePage, TicketsPage } from './pages/UserAreaPages';
+import { AdminPage } from './pages/AdminPage';
 import { CrtMascot } from './components/mascot/CrtMascot';
 
 const NotFoundPage: React.FC = () => (
@@ -34,6 +35,7 @@ export const App: React.FC = () => {
     <DeckProvider>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
+          <Route path="/admin" element={<AdminPage />} />
           <Route element={<BlueprintShell />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/catalog" element={<CatalogPage />} />

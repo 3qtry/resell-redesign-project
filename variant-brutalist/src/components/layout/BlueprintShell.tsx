@@ -241,6 +241,9 @@ export const BlueprintShell: React.FC = () => {
             <Link to="/tickets" className="hover:text-white transition-colors">
               ТИКЕТЫ
             </Link>
+            <Link to="/admin" className="text-accent-text hover:text-white transition-colors">
+              CRM
+            </Link>
             <a
               href="https://t.me/resethwid"
               target="_blank"

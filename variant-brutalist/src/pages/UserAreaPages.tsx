@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Bot,
   ExternalLink,
@@ -7,6 +7,7 @@ import {
   Lock,
   LogOut,
   MessageSquare,
+  Shield,
   UserCheck,
 } from 'lucide-react';
 import { CrtMascot } from '../components/mascot/CrtMascot';
@@ -216,6 +217,15 @@ export const ProfilePage: React.FC = () => {
               {formattedBalance}&nbsp;₽
             </span>
           </div>
+
+          <Link
+            to="/admin"
+            title="Админ-панель Fayzer CRM"
+            className="border border-line-strong bg-surface-void hover:border-accent hover:bg-surface-hover text-gray-300 hover:text-white px-3 flex items-center gap-1.5 font-tech-mono text-[11px] uppercase tracking-wider transition-colors shrink-0"
+          >
+            <Shield className="h-3.5 w-3.5 text-accent-text shrink-0" />
+            <span>CRM</span>
+          </Link>
 
           <button
             type="button"
