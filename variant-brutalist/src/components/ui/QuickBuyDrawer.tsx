@@ -73,6 +73,7 @@ export const QuickBuyDrawer: React.FC = () => {
       purchasedAt: 'Только что',
       expiresAt: `${selectedTariff.days} дн.`,
       isActive: true,
+      priceRub: totalRub,
     });
 
     const params = new URLSearchParams({

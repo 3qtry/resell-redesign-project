@@ -125,6 +125,19 @@ export interface PurchasedLicense {
   purchasedAt: string;
   expiresAt: string;
   isActive: boolean;
+  priceRub?: number;
+}
+
+export interface UserOrder {
+  id: string;
+  orderNumber: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  amountRub: number;
+  status: 'paid' | 'issued' | 'pending';
+  kind: 'purchase' | 'topup';
+  productSlug?: string;
 }
 
 export interface SupportTicketMessage {

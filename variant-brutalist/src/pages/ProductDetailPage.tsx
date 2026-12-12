@@ -103,6 +103,7 @@ export const ProductDetailPage: React.FC = () => {
       purchasedAt: 'Только что',
       expiresAt: `${selectedTariff.days} дн.`,
       isActive: true,
+      priceRub: finalPriceRub,
     });
 
     const params = new URLSearchParams({

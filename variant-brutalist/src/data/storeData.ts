@@ -6,6 +6,7 @@ import type {
   Product,
   PurchasedLicense,
   SupportTicket,
+  UserOrder,
 } from '../types/catalog';
 
 export const CATEGORIES: CategoryOption[] = [
@@ -812,6 +813,7 @@ export const DEMO_LICENSES: PurchasedLicense[] = [
     purchasedAt: '28.11.2026 · 19:42',
     expiresAt: '28.12.2026',
     isActive: true,
+    priceRub: 700,
   },
   {
     id: 'lic-2',
@@ -825,6 +827,7 @@ export const DEMO_LICENSES: PurchasedLicense[] = [
     purchasedAt: '19.11.2026 · 14:15',
     expiresAt: '19.12.2026',
     isActive: true,
+    priceRub: 1890,
   },
   {
     id: 'lic-3',
@@ -838,6 +841,43 @@ export const DEMO_LICENSES: PurchasedLicense[] = [
     purchasedAt: '05.11.2026 · 22:08',
     expiresAt: 'Бессрочно',
     isActive: true,
+    priceRub: 149,
+  },
+];
+
+export const DEMO_ORDERS: UserOrder[] = [
+  {
+    id: 'ord-1',
+    orderNumber: 'FZ-90482',
+    title: 'Starline.one',
+    subtitle: '1 Month (30 дней) · Key Pool',
+    date: '28.11.2026 · 19:42',
+    amountRub: 700,
+    status: 'issued',
+    kind: 'purchase',
+    productSlug: 'starline-one',
+  },
+  {
+    id: 'ord-2',
+    orderNumber: 'FZ-89914',
+    title: 'Neverlose CS2 (XenForo Авто-роль)',
+    subtitle: '30 Дней VIP · API Auto-Role',
+    date: '19.11.2026 · 14:15',
+    amountRub: 1890,
+    status: 'issued',
+    kind: 'purchase',
+    productSlug: 'neverlose-cs2-vip',
+  },
+  {
+    id: 'ord-3',
+    orderNumber: 'FZ-88201',
+    title: 'Midnight LEGIT CFG | Yuki Config',
+    subtitle: 'Cloud Share Link · YukiCFG',
+    date: '05.11.2026 · 22:08',
+    amountRub: 149,
+    status: 'issued',
+    kind: 'purchase',
+    productSlug: 'midnight-legit-cfg-yuki-config',
   },
 ];
 

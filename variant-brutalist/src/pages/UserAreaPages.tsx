@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Bot,
-  Check,
-  Copy,
   ExternalLink,
+  KeyRound,
+  Lock,
   LogOut,
-  MessageSquarePlus,
-  Send,
+  MessageSquare,
   UserCheck,
 } from 'lucide-react';
 import { CrtMascot } from '../components/mascot/CrtMascot';
-import { DeliveryBadge } from '../components/ui/DeliveryBadge';
-import { INITIAL_TICKETS } from '../data/storeData';
-import type { SupportTicket } from '../types/catalog';
+import { LicensesOrdersTab } from '../components/profile/LicensesOrdersTab';
+import { TicketsWorkspace } from '../components/profile/TicketsWorkspace';
+import { SecurityAccountTab } from '../components/profile/SecurityAccountTab';
 import { useDeck } from '../context/DeckContext';
+
+type ProfileTabId = 'licenses' | 'tickets' | 'security';
 
 const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: string }> = ({
   heading = 'Вход в личный кабинет',
@@ -27,8 +28,8 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
   const [loginVal, setLoginVal] = useState<string>('');
   const [passVal, setPassVal] = useState<string>('');
 
-  const complete = (name?: string) => {
-    loginDemoUser(name);
+  const complete = (name?: string, viaTelegram = false) => {
+    loginDemoUser(name, viaTelegram);
     if (redirectAfterLogin) navigate(redirectAfterLogin);
   };
 
@@ -50,7 +51,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
               type="button"
               onClick={() => setTab('telegram')}
               className={`py-2.5 sm:py-3 font-tech-mono text-[11px] sm:text-xs uppercase cursor-pointer ${
-                tab === 'telegram' ? 'bg-accent text-black font-bold' : 'bg-surface-void text-gray-400'
+                tab === 'telegram' ? 'bg-accent text-white font-bold' : 'bg-surface-void text-gray-400'
               }`}
             >
               Telegram
@@ -59,7 +60,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
               type="button"
               onClick={() => setTab('password')}
               className={`py-2.5 sm:py-3 font-tech-mono text-[11px] sm:text-xs uppercase cursor-pointer ${
-                tab === 'password' ? 'bg-accent text-black font-bold' : 'bg-surface-void text-gray-400'
+                tab === 'password' ? 'bg-accent text-white font-bold' : 'bg-surface-void text-gray-400'
               }`}
             >
               Логин + пароль
@@ -74,9 +75,9 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
                 rel="noreferrer"
                 className="chamfer-orange w-full py-3 sm:py-3.5 font-tech-mono text-[11px] sm:text-xs uppercase tracking-wider"
               >
-                <Bot className="h-4 w-4" />
+                <Bot className="h-4 w-4 shrink-0" />
                 <span>Войти через @resellltdbot</span>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </a>
               <p className="text-xs text-gray-400 leading-relaxed">
                 Подтвердите вход в Telegram-боте — сессия активируется автоматически.
@@ -86,7 +87,7 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                complete(loginVal || 'fayzer_operator');
+                complete(loginVal || 'fayzer_operator', false);
               }}
               className="space-y-3"
             >
@@ -121,8 +122,8 @@ const BrutalistAuthGate: React.FC<{ heading?: string; redirectAfterLogin?: strin
             </span>
             <button
               type="button"
-              onClick={() => complete()}
-              className="chamfer-dark px-4 py-2 font-tech-mono text-[11px] sm:text-xs uppercase"
+              onClick={() => complete(undefined, false)}
+              className="chamfer-dark px-4 py-2 font-tech-mono text-[11px] sm:text-xs uppercase whitespace-nowrap shrink-0"
             >
               <UserCheck className="h-3.5 w-3.5 text-[#38B87C]" />
               <span>Демо-вход в 1 клик</span>
@@ -141,263 +142,148 @@ export const LoginPage: React.FC = () => {
 };
 
 export const ProfilePage: React.FC = () => {
-  const { user, logoutUser, licenses } = useDeck();
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const { user, logoutUser, licenses, tickets } = useDeck();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  if (!user) return <BrutalistAuthGate heading="АВТОРИЗАЦИЯ — ХРАНИЛИЩЕ КЛЮЧЕЙ" />;
+  if (!user) return <BrutalistAuthGate heading="АВТОРИЗАЦИЯ — ЛИЧНЫЙ КАБИНЕТ" />;
 
-  const copyVal = (id: string, val: string) => {
-    void navigator.clipboard.writeText(val);
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId(null), 1500);
+  const rawTab = searchParams.get('tab');
+  const activeTab: ProfileTabId =
+    rawTab === 'tickets' || rawTab === 'security' ? rawTab : 'licenses';
+
+  const setActiveTab = (tab: ProfileTabId) => {
+    const next = new URLSearchParams(searchParams);
+    if (tab === 'licenses') next.delete('tab');
+    else next.set('tab', tab);
+    setSearchParams(next, { replace: true });
   };
+
+  const formattedBalance = user.balanceRub.toLocaleString('ru-RU', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  const tabs: Array<{
+    id: ProfileTabId;
+    label: string;
+    icon: React.ReactNode;
+    count?: number;
+  }> = [
+    {
+      id: 'licenses',
+      label: 'Лицензии и заказы',
+      icon: <KeyRound className="h-4 w-4 shrink-0" />,
+      count: licenses.length,
+    },
+    {
+      id: 'tickets',
+      label: 'Мои обращения',
+      icon: <MessageSquare className="h-4 w-4 shrink-0" />,
+      count: tickets.length,
+    },
+    {
+      id: 'security',
+      label: 'Безопасность',
+      icon: <Lock className="h-4 w-4 shrink-0" />,
+    },
+  ];
 
   return (
     <div className="w-full">
-      <section className="p-4 sm:p-8 lg:p-10 border-b border-line bg-surface-cell flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
-        <div className="space-y-1">
-          <span className="font-tech-mono text-[11px] text-[#38B87C] block">
-            {user.telegramHandle} · Баланс: {user.balanceRub} ₽
-          </span>
-          <h1 className="heading-page font-extrabold uppercase text-white">
-            Хранилище лицензий · {user.username}
-          </h1>
+      {/* =====================================================================
+          PROFILE HEADER: CLEAN ALIGNMENT ON MOBILE, TABLET & DESKTOP
+          ===================================================================== */}
+      <section className="p-4 sm:p-6 lg:px-8 border-b border-line bg-surface-cell flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="min-w-0 space-y-1">
+          <h1 className="heading-page font-extrabold uppercase text-white">Личный кабинет</h1>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-tech-mono text-xs text-gray-400">
+            <span className="truncate">Учетная запись: {user.email}</span>
+            {user.telegramHandle && (
+              <>
+                <span className="text-gray-600">·</span>
+                <span className="text-[#6CB2D4] whitespace-nowrap">{user.telegramHandle}</span>
+              </>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
-          <Link to="/tickets" className="chamfer-dark px-4 py-2.5 font-tech-mono text-xs uppercase">
-            ТИКЕТЫ
-          </Link>
+        <div className="flex items-stretch gap-2 shrink-0">
+          <div className="flex-1 sm:flex-none border border-line-strong bg-surface-void px-3.5 sm:px-4 py-2 flex flex-col justify-center min-w-[136px]">
+            <span className="font-tech-mono text-[10px] uppercase tracking-wider text-gray-500 leading-none">
+              Баланс
+            </span>
+            <span className="font-tech-mono text-sm sm:text-base font-bold text-[#38B87C] whitespace-nowrap mt-1 leading-none">
+              {formattedBalance}&nbsp;₽
+            </span>
+          </div>
+
           <button
             type="button"
             onClick={logoutUser}
-            className="chamfer-dark px-4 py-2.5 font-tech-mono text-xs uppercase text-[#D46A78]"
+            aria-label="Выйти из аккаунта"
+            title="Выйти из аккаунта"
+            className="w-11 sm:w-12 border border-line-strong bg-surface-void hover:border-[#C44555] hover:bg-[#1A0D10] text-gray-400 hover:text-[#E56B7A] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
           >
-            <LogOut className="h-3.5 w-3.5" />
-            <span>ВЫХОД</span>
+            <LogOut className="h-4 w-4" />
           </button>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-line">
-        {licenses.map((lic) => (
-          <div
-            key={lic.id}
-            className="border-b border-r border-line bg-surface-void p-6 space-y-4"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <span className="font-tech-mono text-[10px] uppercase text-accent-text">
-                  [{lic.projectName}] · ORDER #{lic.orderNumber}
+      {/* =====================================================================
+          PROFILE SECTION TABS
+          ===================================================================== */}
+      <nav
+        aria-label="Разделы личного кабинета"
+        className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line border-b border-line bg-surface-subtle"
+      >
+        {tabs.map((item) => {
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveTab(item.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`px-4 sm:px-5 py-3 sm:py-3.5 font-tech-mono text-xs uppercase tracking-wider flex items-center justify-between sm:justify-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap ${
+                isActive
+                  ? 'bg-accent text-white font-bold'
+                  : 'text-gray-400 hover:bg-surface-hover hover:text-white'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                {item.icon}
+                <span className="truncate">{item.label}</span>
+              </span>
+              {typeof item.count === 'number' && (
+                <span
+                  className={`px-1.5 py-0.5 text-[10px] leading-none shrink-0 ${
+                    isActive
+                      ? 'bg-black/25 text-white'
+                      : 'border border-line-strong bg-surface-void text-gray-400'
+                  }`}
+                >
+                  {item.count}
                 </span>
-                <h2 className="font-brutal text-xl font-extrabold uppercase text-white">
-                  {lic.productTitle}
-                </h2>
-                <span className="font-tech-mono text-xs text-gray-400">{lic.tariffLabel}</span>
-              </div>
-              <DeliveryBadge method={lic.deliveryMethod} />
-            </div>
+              )}
+            </button>
+          );
+        })}
+      </nav>
 
-            <div className="border border-line bg-surface-cell p-3.5 flex items-center justify-between gap-3">
-              <code className="font-tech-mono text-xs text-[#26A669] truncate">
-                {lic.licenseValue}
-              </code>
-              <button
-                type="button"
-                onClick={() => copyVal(lic.id, lic.licenseValue)}
-                className="chamfer-dark px-3 py-1.5 font-tech-mono text-[11px] uppercase shrink-0"
-              >
-                {copiedId === lic.id ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#26A669]" />
-                    <span>COPIED</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>COPY</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between font-tech-mono text-[11px] text-gray-500">
-              <span>ВЫДАН: {lic.purchasedAt}</span>
-              <span>СРОК: ДО {lic.expiresAt}</span>
-              <Link to={`/product/${lic.productSlug}`} className="text-accent-text hover:underline">
-                ГАЙД ↗
-              </Link>
-            </div>
-          </div>
-        ))}
-      </section>
+      {/* =====================================================================
+          ACTIVE TAB PANEL
+          ===================================================================== */}
+      {activeTab === 'licenses' && <LicensesOrdersTab />}
+      {activeTab === 'tickets' && <TicketsWorkspace embedded />}
+      {activeTab === 'security' && <SecurityAccountTab />}
     </div>
   );
 };
 
 export const TicketsPage: React.FC = () => {
   const { user } = useDeck();
-  const [tickets, setTickets] = useState<SupportTicket[]>(INITIAL_TICKETS);
-  const [activeId, setActiveId] = useState<string>(INITIAL_TICKETS[0].id);
-  const [reply, setReply] = useState<string>('');
-  const [newTitle, setNewTitle] = useState<string>('');
-  const [isNewOpen, setIsNewOpen] = useState<boolean>(false);
 
   if (!user) return <BrutalistAuthGate heading="АВТОРИЗАЦИЯ — ТИКЕТ-СИСТЕМА" />;
 
-  const activeTicket = tickets.find((t) => t.id === activeId) ?? tickets[0];
-
-  const sendMsg = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!reply.trim() || !activeTicket) return;
-    const txt = reply.trim();
-    setReply('');
-    setTickets((prev) =>
-      prev.map((t) =>
-        t.id === activeTicket.id
-          ? {
-              ...t,
-              updatedAt: 'Сейчас',
-              messages: [
-                ...t.messages,
-                {
-                  id: `m-${Date.now()}`,
-                  sender: 'user',
-                  authorName: user.username,
-                  timestamp: 'Сейчас',
-                  text: txt,
-                },
-              ],
-            }
-          : t
-      )
-    );
-  };
-
-  const createTicket = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTitle.trim()) return;
-    const item: SupportTicket = {
-      id: `TCK-${Math.floor(4200 + Math.random() * 500)}`,
-      subject: newTitle.trim(),
-      category: 'hwid',
-      status: 'open',
-      updatedAt: 'Сейчас',
-      messages: [
-        {
-          id: `m-${Date.now()}`,
-          sender: 'user',
-          authorName: user.username,
-          timestamp: 'Сейчас',
-          text: newTitle.trim(),
-        },
-      ],
-    };
-    setTickets((prev) => [item, ...prev]);
-    setActiveId(item.id);
-    setNewTitle('');
-    setIsNewOpen(false);
-  };
-
-  return (
-    <div className="w-full">
-      <section className="p-4 sm:p-6 sm:px-8 border-b border-line bg-surface-cell flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span className="font-tech-mono text-[11px] text-[#38B87C] block">Поддержка 24/7</span>
-          <h1 className="heading-page font-extrabold uppercase text-white">Тикеты и поддержка</h1>
-        </div>
-        <button
-          type="button"
-          onClick={() => setIsNewOpen((v) => !v)}
-          className="chamfer-orange px-5 py-2.5 font-tech-mono text-xs uppercase"
-        >
-          <MessageSquarePlus className="h-4 w-4" />
-          <span>НОВЫЙ ТИКЕТ</span>
-        </button>
-      </section>
-
-      {isNewOpen && (
-        <form
-          onSubmit={createTicket}
-          className="p-5 border-b border-accent bg-surface-subtle flex flex-col sm:flex-row gap-3"
-        >
-          <input
-            type="text"
-            value={newTitle}
-            onChange={(e) => setNewTitle(e.target.value)}
-            placeholder="ТЕМА ОБРАЩЕНИЯ (НОМЕР ЗАКАЗА, СБРОС HWID, API)..."
-            className="flex-1 border border-line bg-surface-void px-4 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-accent"
-          />
-          <button type="submit" className="chamfer-orange px-6 py-2.5 font-tech-mono text-xs uppercase">
-            ОТПРАВИТЬ
-          </button>
-        </form>
-      )}
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-line min-h-[460px]">
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-line divide-y divide-line bg-surface-subtle">
-          {tickets.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setActiveId(t.id)}
-              className={`w-full p-5 text-left transition-colors cursor-pointer ${
-                t.id === activeTicket.id ? 'bg-surface-hover border-l-2 border-l-accent' : 'hover:bg-surface-hover'
-              }`}
-            >
-              <div className="flex justify-between font-tech-mono text-[10px] mb-1">
-                <span className="text-accent-text font-bold">#{t.id}</span>
-                <span className="text-[#26A669] uppercase">{t.status}</span>
-              </div>
-              <div className="font-brutal text-sm font-bold uppercase text-white line-clamp-2">
-                {t.subject}
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <div className="lg:col-span-8 flex flex-col justify-between bg-surface-void">
-          <div className="p-6 space-y-4">
-            <div className="pb-3 border-b border-line font-brutal text-lg font-bold uppercase text-white">
-              {activeTicket.subject}
-            </div>
-            <div className="space-y-3 max-h-[320px] overflow-y-auto">
-              {activeTicket.messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`p-4 border text-sm max-w-[85%] ${
-                    m.sender === 'operator'
-                      ? 'border-[#26A669]/40 bg-[#0D1512] mr-auto'
-                      : 'border-line bg-surface-cell ml-auto'
-                  }`}
-                >
-                  <div className="flex justify-between gap-4 font-tech-mono text-[10px] text-gray-500 mb-1">
-                    <span className={m.sender === 'operator' ? 'text-[#26A669]' : 'text-accent-text'}>
-                      {m.authorName}
-                    </span>
-                    <span>{m.timestamp}</span>
-                  </div>
-                  <p className="text-gray-200">{m.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <form onSubmit={sendMsg} className="p-4 border-t border-line bg-surface-cell flex gap-2.5">
-            <input
-              type="text"
-              value={reply}
-              onChange={(e) => setReply(e.target.value)}
-              placeholder="СООБЩЕНИЕ ОПЕРАТОРУ..."
-              className="flex-1 border border-line bg-surface-void px-4 py-2.5 font-tech-mono text-xs text-white focus:outline-none focus:border-accent"
-            />
-            <button type="submit" className="chamfer-orange px-5 py-2.5 font-tech-mono text-xs uppercase">
-              <Send className="h-3.5 w-3.5" />
-              <span>SEND</span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  );
+  return <TicketsWorkspace />;
 };

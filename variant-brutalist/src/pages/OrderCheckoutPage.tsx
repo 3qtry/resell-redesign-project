@@ -75,20 +75,20 @@ export const OrderCheckoutPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/profile"
                   onClick={() => {
                     if (!user) loginDemoUser();
                   }}
-                  className="chamfer-orange flex-1 py-3.5 font-tech-mono text-xs uppercase tracking-widest"
+                  className="chamfer-orange flex-1 py-3.5 font-tech-mono text-xs uppercase tracking-widest whitespace-nowrap"
                 >
-                  <KeyRound className="h-4 w-4" />
+                  <KeyRound className="h-4 w-4 shrink-0" />
                   <span>ХРАНИЛИЩЕ КЛЮЧЕЙ</span>
                 </Link>
                 <Link
                   to="/catalog"
-                  className="chamfer-dark px-5 py-3.5 font-tech-mono text-xs uppercase"
+                  className="chamfer-dark px-5 py-3.5 font-tech-mono text-xs uppercase whitespace-nowrap shrink-0"
                 >
                   В КАТАЛОГ
                 </Link>
